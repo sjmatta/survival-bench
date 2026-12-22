@@ -878,7 +878,7 @@ def test_coyote_uses_yellowstone_recording_with_legacy_cache(tmp_path, monkeypat
         return response
 
     monkeypatch.setattr(bench.urllib.request, "urlopen", fetch)
-    monkeypatch.setattr(bench, "_convert_to_mp3", lambda src, dst: dst.write_bytes(src.read_bytes()))
+    monkeypatch.setattr(bench, "_convert_to_mp3", lambda src, dst, **kw: dst.write_bytes(src.read_bytes()))
     for _ in range(2):
         bench.cmd_resolve_audio(Namespace(questions=path))
     audio = json.loads(path.read_text())["questions"][0]["audio"][0]
