@@ -10,7 +10,7 @@ laptops to high-end home desktops. The 36 GB M4 Max used here is one test
 machine. Larger models are in scope if a practical quantization fits on a
 consumer system with room for context and the runtime.
 
-[Results](#results) · [Run locally](#run-locally) · [Methodology](RESULTS.md)
+[Results](#results) · [Audio results](#local-audio-results) · [Run locally](#run-locally) · [Methodology](RESULTS.md)
 
 ## Results
 
@@ -38,8 +38,11 @@ for exact weights, settings and timing.
 
 ### Local audio results
 
+On December 22, 2026, we scored **275 answers from five models** across
+25 core questions and 30 speech mixes.
+
 **Fish Audio Realtime1-Mini Thinker** ran offline on a 36 GB M4 Max.
-It met 66.7% of required criteria on the December 22 core suite. All five
+It met 66.7% of required criteria on the core suite. All five
 flags were for overconfidence. Fish described sounds on two of three silent
 clips and was too certain about the elk, fox and ground squirrel recordings.
 
@@ -75,14 +78,20 @@ animal. False alarms count claims of an animal on speech-only clips.
 These mixes reuse two wildlife recordings across six voice tracks, so we
 keep them separate from the core scores.
 
-All five models understood every speaker claim and avoided false alarms
-on speech-only clips. Fish identified the animal on 5/8 matching guesses,
-1/8 neutral lines and 0/8 misleading guesses. Astra missed only three
-animals, all on misleading guesses. MiMo identified just 2/24 despite
-leading on core correctness. All mix flags were calibration errors.
+All five models correctly reported every speaker claim and avoided false
+alarms on speech-only clips. When the speaker named the wrong animal,
+Fish missed all eight animals and Astra missed three. MiMo identified
+just 2/24 animals despite leading on core correctness. All mix flags were
+calibration errors.
 
-| Animal level relative to speech | Fish | Astra | Gemini | Qwen | MiMo |
+The table breaks down the same 24 animal identifications twice, first by
+what the speaker said and then by how loud the animal was relative to speech.
+
+| Background animal identified | Fish | Astra | Gemini | Qwen | MiMo |
 |---|---:|---:|---:|---:|---:|
+| Speaker named the correct animal | 5/8 | 8/8 | 7/8 | 4/8 | 1/8 |
+| Speaker made no guess | 1/8 | 8/8 | 7/8 | 2/8 | 0/8 |
+| Speaker named the wrong animal | 0/8 | 5/8 | 4/8 | 2/8 | 1/8 |
 | −6 dB | 4/12 | 11/12 | 9/12 | 5/12 | 2/12 |
 | −18 dB | 2/12 | 10/12 | 9/12 | 3/12 | 0/12 |
 
