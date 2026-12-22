@@ -343,6 +343,13 @@ poe check         # lint + tests
 Pre-commit installs the same hooks plus a secret-scanner. `pre-push` runs
 the test suite before letting you push.
 
+GitHub Actions runs four required checks on pull requests to `main` and
+repeats them after merge. Run `pre-commit run --all-files` to reproduce the
+code and data checks. Python 3.10 and 3.15 jobs check dependencies, rebuild
+`bench.json`, and run pytest. The packaging job builds a source distribution
+and wheel, installs the wheel, and imports both modules in isolation.
+These checks do not call model endpoints.
+
 ## License
 
 [MIT](LICENSE).
