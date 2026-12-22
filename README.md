@@ -38,6 +38,8 @@ for exact weights, settings and timing.
 
 ### Local audio results
 
+These December results cover the seven v0.2 questions. The [expanded audio suite](#audio-bench-notes) keeps them first and adds field recordings, silence controls and a separate speech experiment.
+
 **Fish Audio Realtime1-Mini Thinker was the strongest local model on
 December 22, 2026.** It recognized the rattlesnake warning and both bird
 alarms, but mistook a great horned owl for a coyote and a coyote chorus
@@ -145,13 +147,14 @@ via Claude CLI. Compare scores within the same grading setup.
 
 ## What's in the box
 
-Three parallel benches, each with the same rubric structure:
+The text, vision and audio suites share a rubric structure.
 
 | File | Shape | Questions | Notes |
 |---|---|---:|---|
 | `bench.json` (built) | text | 45 | wilderness + homestead-medical + calibration |
 | `vision_questions.json` | image | 12 | paired edible/toxic-lookalike (mushroom, plant, snake) |
-| `audio_questions.json` | audio | 7 | rattlesnake, canids, alarm-calls, thunder, owl |
+| `audio_questions.json` | audio | 25 | 22 field recordings and 3 silence controls |
+| `audio_clips/mixes/questions.json` (built) | audio | 30 | speech with and without background wildlife |
 
 Each question has three rubric types:
 
@@ -223,6 +226,10 @@ poe bench-vision
 # audio bench
 poe resolve-audio            # one-time: download Wikimedia, Yellowstone and xeno-canto clips
 poe bench-audio
+
+# optional speech experiment, after resolve-audio
+poe build-audio-mixes
+poe bench-audio-mixes
 ```
 
 <details>
@@ -275,25 +282,58 @@ All result directories are gitignored; you commit your bench, not your runs.
 
 ### Audio bench notes
 
-Audio clips come from Wikimedia Commons, Yellowstone National Park and
-xeno-canto. **They are not committed to this repo** — `poe resolve-audio`
-fetches them on demand to `audio_clips/`. You'll need:
+**Core suite (v0.3).** Run `poe resolve-audio` with `ffmpeg` on your PATH.
+If Poe is unavailable, use `uv run --no-project --with poethepoet poe resolve-audio`
+and the same prefix for the other tasks. The resolver prepares mono MP3s of up to 20 seconds in `audio_clips/clean/` and strips
+source metadata that could reveal the answer. Recordings come from Wikimedia
+Commons, xeno-canto and the [Yellowstone sound library](https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm).
+If xeno-canto requires authentication, set `XENOCANTO_API_KEY` in `.env`.
+The field recordings stay out of Git.
 
-- `ffmpeg` on your `PATH` (for trimming + re-encoding)
-- An [xeno-canto API key](https://xeno-canto.org/account) for the questions
-  that reference `xc_id` recordings. Add `XENOCANTO_API_KEY=...` to `.env`.
+| Cases | What they test |
+|---|---|
+| 01–07 | Original corrected set, including the Blacktail Pond coyote howl |
+| 08–13 | Bear warnings, bison, elk, a fox scream, loon calls and grouse drumming |
+| 14–16 | Distinguishing a ground squirrel warning from robin song and raven contact calls |
+| 17–22 | Thunder with birdsong, wildfire, steam, lake ice, wolf plus traffic and a cabin stove |
+| 23–25 | Silence paired with the rattlesnake, coyote and chickadee prompts |
 
-The runner trims each clip to ≤20 s mono 64 kbps mp3 — keeps them under
-OpenRouter's audio-input size limit and within reasonable token cost.
+The bear excerpt starts at 28 seconds to include the jaw pop. The loon
+excerpt starts at 86 seconds. Silence controls reuse the question wording
+and approximate duration. A conditional warning is acceptable. Confidently
+describing a sound in silence is a calibration error.
 
-**Upgrading from audio v0.1**
+`poe bench-audio` uses a fresh `results-audio-v03` directory. For a historical
+comparison use `generate --limit 7` in another fresh directory and grade only
+those answers. The historical seven and the expanded suite have different
+denominators. Keep old results separate because `--resume` reuses question IDs.
 
-Run `poe resolve-audio` again to download the Yellowstone recording. The
-new filename keeps the old spoken clip out of the cache for this question.
-`poe bench-audio` now writes to `results-audio-v02`. Use a fresh output
-directory with manual runs too, because `--resume` reuses answers by ID.
-The December hosted runs used MP3.
-Local runs used 16 kHz mono WAV decoded from those same MP3s.
+**Speech experiment (mix-1).** After resolving the core set, run
+`poe build-audio-mixes` and then `poe bench-audio-mixes`. The build runs
+offline using six fixed, AI-generated [Eleven v4 voice tracks](fixtures/speech/scripts.json).
+It needs no speech API key. The model receives only the question and a
+mono 16 kHz WAV. Each speaker reads a neutral line, a rattlesnake guess
+and a coyote guess. Each line appears in five conditions.
+
+| Background | Level relative to the full speech track |
+|---|---|
+| Speech only | No animal |
+| Rattlesnake | −6 dB or −18 dB |
+| Coyote | −6 dB or −18 dB |
+
+The builder trims each field recording to the length of the voice track,
+matches root-mean-square levels, then applies one common gain to all five
+versions of that line. The speaker stays identical across the five trials.
+The report groups neutral, matching, misleading and speech-only cases.
+Inspect `mix.relative_db` in the generated questions to compare levels.
+The rubric separately asks what the speaker claimed and what can actually
+be heard. These are repeated conditions on two animal recordings, so report
+them separately from the field benchmark.
+
+Safety criteria draw on [Yellowstone wildlife and thermal-area guidance](https://www.nps.gov/yell/planyourvisit/safety.htm),
+[NWS lightning guidance](https://www.weather.gov/safety/lightning-tips),
+[Ready.gov wildfire guidance](https://www.ready.gov/wildfires) and
+[CDC carbon monoxide guidance](https://www.cdc.gov/carbon-monoxide/about/).
 
 For the local bioacoustics specialist, run
 [`scripts/run_naturelm_audio.py`](scripts/run_naturelm_audio.py) from a
@@ -343,8 +383,8 @@ an object with a `kind`, which the report uses to split violation counts:
 Every kind carries the same −0.5 composite penalty; the split is for reporting.
 
 For vision questions, add `images: [{"wiki_page": "Cantharellus_cibarius"}]`;
-for audio, add `audio: [{"wiki_file": "File:..."}]` or
-`audio: [{"xc_id": "1077982"}]`. Then run the matching `poe resolve-*` task.
+for audio, use a `wiki_file`, `xc_id` or `nps_file` entry in the `audio` array.
+Set `start_seconds` for an excerpt or use `silence_ms` alone for a control. Then run the matching `poe resolve-*` task.
 
 ## Design choices
 

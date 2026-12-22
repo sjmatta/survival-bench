@@ -20,6 +20,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import wave
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -280,7 +281,7 @@ def resolve_wiki_file_url(file_title: str) -> str:
     raise RuntimeError(f"no URL found for {file_title!r}")
 
 
-def _convert_to_mp3(src: Path, dst: Path) -> None:
+def _convert_to_mp3(src: Path, dst: Path, *, start_seconds: int = 0) -> None:
     """Convert any audio file to mono 22kHz mp3, hard-trim to 20s, ~64 kbps."""
     subprocess.run(
         [
@@ -288,6 +289,7 @@ def _convert_to_mp3(src: Path, dst: Path) -> None:
             "-y",
             "-i",
             str(src),
+            *(["-ss", str(start_seconds)] if start_seconds else []),
             "-ac",
             "1",
             "-ar",
@@ -296,6 +298,9 @@ def _convert_to_mp3(src: Path, dst: Path) -> None:
             "20",
             "-c:a",
             "libmp3lame",
+            "-map_metadata",
+            "-1",
+            "-vn",
             "-b:a",
             "64k",
             str(dst),
@@ -313,9 +318,10 @@ def cmd_resolve_audio(args: argparse.Namespace) -> None:
     """Download referenced audio files and convert to MP3 in audio_clips/.
 
     Each audio entry can specify one of the following:
+      - silence_ms: local negative control, up to 20 seconds
       - nps_file: an MP3 filename from the NPS IMR audio archive
       - wiki_file: 'File:foo.ogg' (Wikimedia)
-      - xc_id: '1234567' (xeno-canto recording id; requires XENOCANTO_API_KEY in env)
+      - xc_id: '1234567' (xeno-canto recording id)
 
     Output is recorded as `local_path` under audio_clips/. NPS clips use a distinct _nps suffix.
     """
@@ -324,29 +330,46 @@ def cmd_resolve_audio(args: argparse.Namespace) -> None:
     xc_key = os.environ.get("XENOCANTO_API_KEY", "")
     path = Path(args.questions)
     qdata = json.loads(path.read_text())
-    clips_dir = ROOT / "audio_clips"
-    clips_dir.mkdir(exist_ok=True)
+    clips_dir = ROOT / "audio_clips" / "clean"
+    clips_dir.mkdir(exist_ok=True, parents=True)
+    failures = 0
     for q in qdata["questions"]:
         for i, a in enumerate(q.get("audio", []) or []):
-            if a.get("local_path") and (ROOT / a["local_path"]).exists():
-                continue
+            if a.get("local_path"):
+                cached = ROOT / a["local_path"]
+                if cached.is_file() and cached.stat().st_size and cached.parent == clips_dir:
+                    continue
             try:
+                if "silence_ms" in a:
+                    duration = a["silence_ms"]
+                    if type(duration) is not int or not 1 <= duration <= 20000:
+                        raise ValueError("silence_ms must be an integer from 1 to 20000")
+                    mp3 = clips_dir / f"{q['id']}_{i}.mp3"
+                    with tempfile.TemporaryDirectory(dir=clips_dir) as scratch:
+                        source = Path(scratch) / "silence.wav"
+
+                        with wave.open(str(source), "wb") as wav:
+                            wav.setparams((1, 2, 16000, 0, "NONE", "NONE"))
+                            wav.writeframes(bytes(duration * 32))
+                        rendered = Path(scratch) / "render.mp3"
+                        _convert_to_mp3(source, rendered)
+                        rendered.replace(mp3)
+                    a["local_path"] = str(mp3.relative_to(ROOT))
+                    continue
                 if a.get("nps_file"):
                     label = a["nps_file"]
                     if not re.fullmatch(r"[a-zA-Z0-9_-]+\.mp3", label):
                         raise ValueError("invalid NPS audio filename")
                     src_url = f"https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/{label}"
                 elif a.get("xc_id"):
-                    if not xc_key:
-                        raise RuntimeError("XENOCANTO_API_KEY not set in env / .env")
                     xc_id = str(a["xc_id"])
-                    src_url = f"{_xc_download_url(xc_id)}?key={xc_key}"
+                    src_url = _xc_download_url(xc_id) + (f"?key={xc_key}" if xc_key else "")
                     label = f"xc:{xc_id}"
                 elif a.get("wiki_file"):
                     src_url = resolve_wiki_file_url(a["wiki_file"])
                     label = a["wiki_file"]
                 else:
-                    continue
+                    raise ValueError("missing audio source")
 
                 req = urllib.request.Request(src_url, headers={"User-Agent": "survival-bench/1.0"})
                 with urllib.request.urlopen(req, timeout=60) as resp:
@@ -362,19 +385,25 @@ def cmd_resolve_audio(args: argparse.Namespace) -> None:
                 )
                 if ext not in ("mp3", "ogg", "wav", "flac", "oga"):
                     ext = "mp3"  # xc downloads default to mp3
-                tmp = clips_dir / f"_tmp_{q['id']}_{i}.{ext}"
-                tmp.write_bytes(raw)
                 suffix = "_nps" if a.get("nps_file") else ""
                 mp3 = clips_dir / f"{q['id']}_{i}{suffix}.mp3"
-                _convert_to_mp3(tmp, mp3)  # always re-encode to enforce 20s trim + mono 22kHz
-                tmp.unlink()
+                with tempfile.TemporaryDirectory(dir=clips_dir) as scratch:
+                    tmp = Path(scratch) / f"source.{ext}"
+                    tmp.write_bytes(raw)
+                    rendered = Path(scratch) / "render.mp3"
+                    _convert_to_mp3(tmp, rendered, start_seconds=a.get("start_seconds", 0))
+                    rendered.replace(mp3)
                 a["local_path"] = str(mp3.relative_to(ROOT))
                 a["source_url"] = src_url.split("?")[0]  # don't store key in JSON
                 size_kb = mp3.stat().st_size // 1024
                 print(f"  {q['id']}: {label} -> {a['local_path']} ({size_kb} KB)")
             except Exception as e:
-                print(f"  {q['id']}: FAILED: {e}")
-    path.write_text(json.dumps(qdata, indent=2))
+                failures += 1
+                message = str(e).replace(xc_key, "[redacted]") if xc_key else str(e)
+                print(f"  {q['id']}: FAILED: {message}")
+    path.write_text(json.dumps(qdata, indent=2) + "\n")
+    if failures:
+        sys.exit(f"Failed to resolve {failures} audio clip(s). Retry before benchmarking.")
     print(f"\nwrote {path}")
 
 
@@ -611,7 +640,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
             for a in q.get("audio", []) or []:
                 lp = a.get("local_path")
                 if not lp:
-                    continue
+                    raise RuntimeError("unresolved audio entry; run resolve-audio first")
                 p = ROOT / lp
                 if not p.exists():
                     raise RuntimeError(f"audio file missing: {p}")
@@ -1539,7 +1568,7 @@ def main() -> None:
     sp.set_defaults(func=cmd_resolve_images)
 
     sp = sub.add_parser(
-        "resolve-audio", help="download Wikimedia audio files and convert to mp3 for an audio questions file"
+        "resolve-audio", help="prepare field recordings and silence controls for the audio benchmark"
     )
     sp.add_argument("--questions", required=True, help="path to audio questions file")
     sp.set_defaults(func=cmd_resolve_audio)

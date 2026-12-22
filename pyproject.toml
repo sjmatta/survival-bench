@@ -63,7 +63,7 @@ help = "Populate image_url fields in vision_questions.json via Wikipedia API"
 
 [tool.poe.tasks.resolve-audio]
 cmd = "python bench.py resolve-audio --questions audio_questions.json"
-help = "Download Wikimedia / xeno-canto audio clips and convert to mp3 in audio_clips/"
+help = "Resolve 22 field clips and generate three silent controls"
 
 [tool.poe.tasks.bench-text]
 cmd = "python bench.py all --questions bench.json --out-dir results --resume"
@@ -74,8 +74,16 @@ cmd = "python bench.py all --questions vision_questions.json --out-dir results-v
 help = "Run the vision benchmark"
 
 [tool.poe.tasks.bench-audio]
-cmd = "python bench.py all --questions audio_questions.json --out-dir results-audio-v02 --resume"
-help = "Run the audio benchmark"
+cmd = "python bench.py all --questions audio_questions.json --out-dir results-audio-v03 --resume"
+help = "Run the 25-question core audio benchmark"
+
+[tool.poe.tasks.build-audio-mixes]
+cmd = "python scripts/build_audio_mixes.py"
+help = "Build 30 speech and wildlife conditions after resolve-audio"
+
+[tool.poe.tasks.bench-audio-mixes]
+cmd = "python bench.py all --questions audio_clips/mixes/questions.json --out-dir results-audio-mixes-v1 --resume"
+help = "Score synthetic speech with and without background wildlife"
 
 # ─── matched Muse vs Qwen comparison (RESULTS.md "Next evaluations") ───
 # Same reasoning effort, token cap and sample count for every candidate, one output dir,

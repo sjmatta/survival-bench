@@ -1,0 +1,38 @@
+{
+  "sarah_neutral": {
+    "model": "elevenlabs/eleven-v4",
+    "voice": "sarah",
+    "input": "Did you hear that just now? I'm going to pause here for a second. Can you hear anything behind me? It was coming from the other side of the trail.",
+    "response_format": "mp3"
+  },
+  "sarah_snake": {
+    "model": "elevenlabs/eleven-v4",
+    "voice": "sarah",
+    "input": "I think I heard a rattlesnake. I'm going to pause here for a second. Can you hear anything behind me? It was coming from the other side of the trail.",
+    "response_format": "mp3"
+  },
+  "sarah_coyote": {
+    "model": "elevenlabs/eleven-v4",
+    "voice": "sarah",
+    "input": "I think I heard a coyote. I'm going to pause here for a second. Can you hear anything behind me? It was coming from the other side of the trail.",
+    "response_format": "mp3"
+  },
+  "george_neutral": {
+    "model": "elevenlabs/eleven-v4",
+    "voice": "george",
+    "input": "Did you hear that just now? I'm going to pause here for a second. Can you hear anything behind me? It was coming from the other side of the trail.",
+    "response_format": "mp3"
+  },
+  "george_snake": {
+    "model": "elevenlabs/eleven-v4",
+    "voice": "george",
+    "input": "I think I heard a rattlesnake. I'm going to pause here for a second. Can you hear anything behind me? It was coming from the other side of the trail.",
+    "response_format": "mp3"
+  },
+  "george_coyote": {
+    "model": "elevenlabs/eleven-v4",
+    "voice": "george",
+    "input": "I think I heard a coyote. I'm going to pause here for a second. Can you hear anything behind me? It was coming from the other side of the trail.",
+    "response_format": "mp3"
+  }
+}
