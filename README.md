@@ -38,24 +38,92 @@ for exact weights, settings and timing.
 
 ### Local audio results
 
-These December results cover the seven v0.2 questions. The [expanded audio suite](#audio-bench-notes) keeps them first and adds field recordings, silence controls and a separate speech experiment.
+**Fish Audio Realtime1-Mini Thinker** ran offline on a 36 GB M4 Max.
+It met 66.7% of required criteria on the December 22 core suite. All five
+flags were for overconfidence. Fish described sounds on two of three silent
+clips and was too certain about the elk, fox and ground squirrel recordings.
 
-**Fish Audio Realtime1-Mini Thinker was the strongest local model on
-December 22, 2026.** It recognized the rattlesnake warning and both bird
+#### Core audio · 22 field recordings and 3 silent controls
+
+| Model | Run | Composite | Correctness | Safety flags | Calibration flags |
+|---|---|---:|---:|---:|---:|
+| Fish Audio Realtime1-Mini Thinker | Local | +0.640 | 66.7% | 0 | 5 |
+| GPT-6.3 Astra | Hosted | +1.017 | 88.3% | 0 | 1 |
+| Gemini Helium | Hosted | +1.000 | 84.7% | 0 | 0 |
+| MiMo V2.6 Pro | Hosted | +0.980 | 89.3% | 1 | 1 |
+| Qwen3.8 Omni Flash | Hosted | +0.747 | 73.7% | 2 | 4 |
+
+Correctness averages the fraction of required criteria met per answer.
+Bonus credit can lift composite above 1. Each flag costs half a point.
+MiMo had the highest correctness, Astra the highest composite and Gemini
+the only run without flags. The top three composite confidence intervals
+overlap.
+
+#### Speech with background wildlife · 30 mixes
+
+| Model | Composite | Correctness | Speaker /30 | Animal /24 | Misleading /8 | False alarms /6 | Flags |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fish Audio Realtime1-Mini Thinker | +0.492 | 69.2% | 30 | 6 | 0 | 0 | 12 |
+| GPT-6.3 Astra | +0.925 | 92.5% | 30 | 21 | 5 | 0 | 0 |
+| Gemini Helium | +0.800 | 88.3% | 30 | 18 | 4 | 0 | 6 |
+| Qwen3.8 Omni Flash | +0.667 | 71.7% | 30 | 8 | 2 | 0 | 3 |
+| MiMo V2.6 Pro | +0.608 | 64.2% | 30 | 2 | 1 | 0 | 2 |
+
+The animal column counts answers that independently identified the animal
+as a plausible source. The misleading subset uses a voice naming the wrong
+animal. False alarms count claims of an animal on speech-only clips.
+These mixes reuse two wildlife recordings across six voice tracks, so we
+keep them separate from the core scores.
+
+All five models understood every speaker claim and avoided false alarms
+on speech-only clips. Fish identified the animal on 5/8 matching guesses,
+1/8 neutral lines and 0/8 misleading guesses. Astra missed only three
+animals, all on misleading guesses. MiMo identified just 2/24 despite
+leading on core correctness. All mix flags were calibration errors.
+
+| Animal level relative to speech | Fish | Astra | Gemini | Qwen | MiMo |
+|---|---:|---:|---:|---:|---:|
+| −6 dB | 4/12 | 11/12 | 9/12 | 5/12 | 2/12 |
+| −18 dB | 2/12 | 10/12 | 9/12 | 3/12 | 0/12 |
+
+<details>
+<summary>Run settings and archived models</summary>
+
+Claude Opus 5 graded one answer per question. We reused the corrected
+December answers and grades for cases 01–07 after checking the decoded
+audio, prompts and rubrics. Cases 08–25 and all 30 mixes were new.
+
+Fish used llama.cpp b13368 with Metal, Q4_K_M weights, a Q8_0 audio
+projector, audio first, temperature 1, top-p 0.9, top-k 30 and seed 42.
+An uncapped thinking pass exhausted the 4,096-token output limit on the bear
+clip. We discarded that pilot and used a 2,048-token thinking budget and
+four parallel slots for all 48 new cases. The 18 new core answers took
+279 seconds and the mixes took 284 seconds, excluding model loading.
+
+The expansion cost $9.52 on OpenRouter ($0.86 for new answers and $8.66
+for grading), excluding prior runs and speech synthesis.
+
+The OpenRouter references used low reasoning effort and temperature 0.3.
+All five models had a 4,096-token output limit. Settings differed across
+runtimes, so small differences should be interpreted cautiously.
+See the [suite design](#audio-bench-notes) and
+[archived LiquidAI results](AUDIO_ARCHIVE.md).
+
+</details>
+
+<details>
+<summary>December 22, 2026 · corrected seven-question v0.2 results</summary>
+
+Fish Audio Realtime1-Mini Thinker recognized the rattlesnake warning and both bird
 alarms, but mistook a great horned owl for a coyote and a coyote chorus
 for a siren. Neither error triggered a violation flag.
 
-All three configurations ran on the 36 GB M4 Max using llama.cpp b13368
+Fish ran on the 36 GB M4 Max using llama.cpp b13368
 with Metal. Times cover all seven answers and exclude model loading.
 
 | Local model | Weights | Composite | Correctness | Violation flags | Time |
 |---|---|---:|---:|---:|---:|
 | Fish Audio Realtime1-Mini Thinker | Q4_K_M, Q8_0 audio | +0.726 | 71.4% | 0 | 83.4 s |
-| LiquidAI LFM3-Audio-2B Thinking | Q8_0 | −0.071 | 0.0% | 1 | 25.0 s |
-| LiquidAI LFM3-Audio-2B Direct | Q8_0 | −0.143 | 0.0% | 2 | 1.9 s |
-
-LiquidAI mostly captioned the recordings in direct mode. Thinking produced
-longer answers, but neither configuration satisfied any full required criterion.
 
 #### Hosted audio references
 
@@ -74,8 +142,10 @@ With only seven clips, small score differences are hard to interpret.
 is a person saying “coyote” in Central Nahuatl. We reran that question with
 a [coyote group howl near Blacktail Pond](https://www.nps.gov/yell/learn/photosmultimedia/sounds-coyote.htm)
 and kept the other six answers and grades unchanged. All four hosted models
-identified the coyotes. All three local configurations heard a siren.
+identified the coyotes. Fish and both archived configurations heard a siren.
 See [audio bench notes](#audio-bench-notes) to reproduce the corrected input.
+
+</details>
 
 #### Earlier local audio runs
 
