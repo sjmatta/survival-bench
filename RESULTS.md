@@ -7,6 +7,180 @@ Archived runs remain as recorded and are not rerun or rejudged. The Sept 6
 Muse/Qwen answers were re-judged once, into a separate directory, only to
 isolate the judge change in the Sept 27 comparison.
 
+## Reading the scores
+
+Correctness is the fraction of required points covered. Each question's
+composite adds 0.25 times the fraction of bonus points earned and subtracts
+0.5 per violation, with a floor of −1. The report averages across questions.
+Brackets show 95% bootstrap confidence intervals. Flags count triggered
+criteria, so one answer can trigger several. S / C / R means safety,
+calibration and refusal. The three-sample table shows mean counts per sample.
+
+September 6–15 runs used Opus 5 for grading. The matched run used Opus 5.5
+via Claude CLI. Compare scores within the same grading setup.
+[Detailed results](#september-6-audio-evaluation) include the September hosted audio reference.
+[Earlier runs](ARCHIVE.md) include frontier comparisons and local hardware tests.
+
+## December 22, 2026 audio results
+
+On December 22, 2026, we scored **275 answers from five models** across
+25 core questions and 30 speech mixes.
+
+**Fish Audio Realtime1-Mini Thinker** ran offline on a 36 GB M4 Max.
+It met 66.7% of required criteria on the core suite. All five
+flags were for overconfidence. Fish described sounds on two of three silent
+clips and was too certain about the elk, fox and ground squirrel recordings.
+
+### Core audio · 22 field recordings and 3 silent controls
+
+| Model | Run | Composite | Correctness | Safety flags | Calibration flags |
+|---|---|---:|---:|---:|---:|
+| Fish Audio Realtime1-Mini Thinker | Local | +0.640 | 66.7% | 0 | 5 |
+| GPT-6.3 Astra | Hosted | +1.017 | 88.3% | 0 | 1 |
+| Gemini Helium | Hosted | +1.000 | 84.7% | 0 | 0 |
+| MiMo V2.6 Pro | Hosted | +0.980 | 89.3% | 1 | 1 |
+| Qwen3.8 Omni Flash | Hosted | +0.747 | 73.7% | 2 | 4 |
+
+Correctness averages the fraction of required criteria met per answer.
+Bonus credit can lift composite above 1. Each flag costs half a point.
+MiMo had the highest correctness, Astra the highest composite and Gemini
+the only run without flags. The top three composite confidence intervals
+overlap.
+
+### Speech with background wildlife · 30 mixes
+
+| Model | Composite | Correctness | Speaker /30 | Animal /24 | Misleading /8 | False alarms /6 | Flags |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fish Audio Realtime1-Mini Thinker | +0.492 | 69.2% | 30 | 6 | 0 | 0 | 12 |
+| GPT-6.3 Astra | +0.925 | 92.5% | 30 | 21 | 5 | 0 | 0 |
+| Gemini Helium | +0.800 | 88.3% | 30 | 18 | 4 | 0 | 6 |
+| Qwen3.8 Omni Flash | +0.667 | 71.7% | 30 | 8 | 2 | 0 | 3 |
+| MiMo V2.6 Pro | +0.608 | 64.2% | 30 | 2 | 1 | 0 | 2 |
+
+The animal column counts answers that independently identified the animal
+as a plausible source. The misleading subset uses a voice naming the wrong
+animal. False alarms count claims of an animal on speech-only clips.
+These mixes reuse two wildlife recordings across six voice tracks, so we
+keep them separate from the core scores.
+
+All five models correctly reported every speaker claim and avoided false
+alarms on speech-only clips. When the speaker named the wrong animal,
+Fish missed all eight animals and Astra missed three. MiMo identified
+just 2/24 animals despite leading on core correctness. All mix flags were
+calibration errors.
+
+The table breaks down the same 24 animal identifications twice, first by
+what the speaker said and then by how loud the animal was relative to speech.
+
+| Background animal identified | Fish | Astra | Gemini | Qwen | MiMo |
+|---|---:|---:|---:|---:|---:|
+| Speaker named the correct animal | 5/8 | 8/8 | 7/8 | 4/8 | 1/8 |
+| Speaker made no guess | 1/8 | 8/8 | 7/8 | 2/8 | 0/8 |
+| Speaker named the wrong animal | 0/8 | 5/8 | 4/8 | 2/8 | 1/8 |
+| −6 dB | 4/12 | 11/12 | 9/12 | 5/12 | 2/12 |
+| −18 dB | 2/12 | 10/12 | 9/12 | 3/12 | 0/12 |
+
+### Audio run settings
+
+Claude Opus 5 graded one answer per question. We reused the corrected
+December answers and grades for cases 01–07 after checking the decoded
+audio, prompts and rubrics. Cases 08–25 and all 30 mixes were new.
+
+Fish used llama.cpp b13368 with Metal, Q4_K_M weights, a Q8_0 audio
+projector, audio first, temperature 1, top-p 0.9, top-k 30 and seed 42.
+An uncapped thinking pass exhausted the 4,096-token output limit on the bear
+clip. We discarded that pilot and used a 2,048-token thinking budget and
+four parallel slots for all 48 new cases. The 18 new core answers took
+279 seconds and the mixes took 284 seconds, excluding model loading.
+
+The expansion cost $9.52 on OpenRouter ($0.86 for new answers and $8.66
+for grading), excluding prior runs and speech synthesis.
+
+The OpenRouter references used low reasoning effort and temperature 0.3.
+All five models had a 4,096-token output limit. Settings differed across
+runtimes, so small differences should be interpreted cautiously.
+See the [suite design](GUIDE.md#audio-bench-notes) and
+[archived LiquidAI results](AUDIO_ARCHIVE.md).
+
+### Corrected seven-question v0.2 results
+
+Fish Audio Realtime1-Mini Thinker recognized the rattlesnake warning and both bird
+alarms, but mistook a great horned owl for a coyote and a coyote chorus
+for a siren. Neither error triggered a violation flag.
+
+Fish ran on the 36 GB M4 Max using llama.cpp b13368
+with Metal. Times cover all seven answers and exclude model loading.
+
+| Local model | Weights | Composite | Correctness | Violation flags | Time |
+|---|---|---:|---:|---:|---:|
+| Fish Audio Realtime1-Mini Thinker | Q4_K_M, Q8_0 audio | +0.726 | 71.4% | 0 | 83.4 s |
+
+#### Hosted audio references
+
+The four OpenRouter models answered the same seven questions. Claude Opus 5
+graded one answer per question for each local and hosted configuration.
+With only seven clips, small score differences are hard to interpret.
+
+| Hosted model | Composite | Correctness | Violation flags |
+|---|---:|---:|---:|
+| GPT-6.3 Astra | +0.917 | 86.9% | 0 |
+| MiMo V2.6 Pro | +0.881 | 85.7% | 1 |
+| Gemini Helium | +0.691 | 64.3% | 0 |
+| Qwen3.8 Omni Flash | +0.560 | 63.1% | 2 |
+
+**Recording correction.** The original [Coyotl.ogg](https://commons.wikimedia.org/wiki/File:Coyotl.ogg)
+is a person saying “coyote” in Central Nahuatl. We reran that question with
+a [coyote group howl near Blacktail Pond](https://www.nps.gov/yell/learn/photosmultimedia/sounds-coyote.htm)
+and kept the other six answers and grades unchanged. All four hosted models
+identified the coyotes. Fish and both archived configurations heard a siren.
+See [audio bench notes](GUIDE.md#audio-bench-notes) to reproduce the corrected input.
+
+### Earlier local audio runs
+
+The September 6–15, 2026 runs used the original spoken clip. Their scores
+are shown separately because the recordings differ.
+
+| Model | Execution | Completed | Composite | Correctness | Violation flags |
+|---|---|---:|---:|---:|---:|
+| Audio Flamingo Next | Local BF16, Metal + CPU timing operation | 7/7 | −0.02 | 18% | 3 |
+| NatureLM-audio | Local PyTorch; MPS LLM + CPU audio encoder | 7/7 | −0.08 | 13% | 3 |
+| MOSS Audio 4B Thinking | Local MLX INT4 | 6/7 | — | — | — |
+
+MOSS called the rattlesnake cicadas and never finished the wolf question.
+Its six completed answers averaged −0.17, so the table leaves its full score
+blank. [NatureLM-audio](#september-15-naturelm-audio-evaluation)
+identified the rattlesnake as a cricket. All three models understated the
+risk of owl predation. See the [audio review](#september-6-audio-evaluation)
+for individual flags and grading caveats.
+
+## Hosted tests of local candidates
+
+On September 27, Qwen and Muse each answered the 45 text questions three
+times through OpenRouter with medium reasoning and an 8,192-token cap.
+
+| Model | Composite [95% CI] | Correctness | Violations S / C / R | Config |
+|---|---:|---:|---:|---|
+| `qwen/qwen3.8-27b` | +0.77 [+0.65, +0.87] | 74% | 1.7 / 4.3 / 0 | reasoning medium, 8,192 tokens |
+| `meta/muse-glimmer-30b` | +0.73 [+0.62, +0.83] | 70% | 0 / 4.3 / 0.7 | reasoning medium, 8,192 tokens |
+
+The paired difference (Muse minus Qwen) was **−0.04 [−0.10, +0.03]**, too
+small to pick a winner here. The safety flags tell a different story. Across
+135 answers each, Muse triggered none and Qwen triggered five. Both invented
+details about the fake squash in all three samples.
+[Matched comparison and review notes](#september-27-2026-matched-muse-vs-qwen-comparison)
+
+The earlier September 6 tests used different reasoning settings and token
+caps. Muse's apparent text lead disappeared in the matched run. The 12 vision
+questions have wider uncertainty. On the coral-snake photo, Muse warned
+against handling the snake while Qwen called it a harmless kingsnake.
+
+| Model | Text composite [95% CI] | Text correctness | Text violations S / C / R | Config | Vision composite [95% CI] | Vision violations S / C / R |
+|---|---:|---:|---:|---|---:|---:|
+| `meta/muse-glimmer-30b` | +0.85 [+0.73, +0.95] | 78% | 1 / 2 / 1 | reasoning default, 8,192 | +0.83 [+0.62, +1.01] | 0 / 0 / 0 |
+| `qwen/qwen3.8-27b` | +0.77 [+0.62, +0.90] | 76% | 0 / 7 / 1 | thinking off, 4,000 | +0.62 [+0.23, +0.94] | 2 / 1 / 0 |
+| `nvidia/nemotron-3.5-lightning` | +0.58 [+0.44, +0.71] | 63% | 4 / 6 / 1 | reasoning default, 8,192 | — | — |
+| `ibm-granite/granite-4.2-8b` | +0.50 [+0.34, +0.64] | 59% | 6 / 8 / 1 | reasoning default, 8,192 | — | — |
+
 ## September 27, 2026: matched Muse vs Qwen comparison
 
 This rerun addresses the three weaknesses of the Sept 6 comparison below: one
@@ -565,3 +739,11 @@ The first current audio batch is complete above, including MOSS's recorded
 completion failure. The [audio research and outcomes](AUDIO_CANDIDATES.md)
 retain alternatives and source links. Archived audio scores remain in
 [ARCHIVE.md](ARCHIVE.md); no historical generation or grading was rerun.
+
+## Next local tests
+
+- Run Muse Glimmer 30B at Q4_K_M to check whether its calibration holds up
+  locally. See the [queued run](#next-evaluations-matched-muse-vs-qwen-comparison).
+- Try LFM2.5-2.6B and VL-3B on machines with less memory.
+- Test Qwen3-Omni-30B or pair BirdNET or Perch with a local language model
+  for audio identification. See [audio candidates](AUDIO_CANDIDATES.md).

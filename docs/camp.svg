@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="290" viewBox="0 0 1100 290" role="img" aria-labelledby="title">
+  <title id="title">Survival Bench — a tent beside a mountain lake at sunset</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#102b39"/><stop offset=".49" stop-color="#236064"/>
+      <stop offset=".8" stop-color="#ff9656"/><stop offset="1" stop-color="#ffcf70"/>
+    </linearGradient>
+    <path id="pine" d="M0 0l-10 28 5-2-12 23 9-3-16 27 11-4-18 31 28-5v17h6V95l28 5-18-31 11 4L8 46l9 3L5 26l5 2Z"/>
+    <g id="grove">
+      <use href="#pine" transform="translate(0 21) scale(.72)"/>
+      <use href="#pine" transform="translate(19 0) scale(.95)"/>
+      <use href="#pine" transform="translate(43 27) scale(.65)"/>
+      <use href="#pine" transform="translate(63 15) scale(.86)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1100v290H0z"/>
+  <g fill="#ffe9ba">
+    <circle cx="888" cy="113" r="66"/>
+    <path d="M675 27l2 7 7 2-7 2-2 7-2-7-7-2 7-2zm-59 82 2 5 5 2-5 2-2 5-2-5-5-2 5-2zm404-101 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <circle cx="814" cy="44" r="2"/><circle cx="710" cy="77" r="2"/><circle cx="755" cy="19" r="1.5"/><circle cx="630" cy="65" r="1.5"/><circle cx="952" cy="29" r="1.5"/>
+  </g>
+  <path fill="#477c77" d="M0 155l103 38 106-18 185 23 142-28 39 9 82-65 38 16 77-66 89 81 56-24 110 60 73-69v115H0Z"/>
+  <path fill="#ffcf98" d="M694 131l78-67 71 66-59-37 13 28-38-29-24 27 5-14zm-77 15 40-32 29 15-28-6-9 15 1-9z"/>
+  <path fill="#205356" d="M0 162l74 21 94-6 120 31 145-14 104 12 141-49 95 24 101-31 114-59 112 48v91H0Z"/>
+  <path fill="#659d90" d="M0 214h1100v76H0z"/>
+  <path fill="#ffcb7c" d="M488 218h302l-127 4zm76 10h159l-31 3zm-169 13h226l-89 4zm222 9h83l-57 3z"/>
+  <g fill="#163e42">
+    <use href="#grove" transform="translate(598 165) scale(.5)"/><use href="#grove" transform="translate(640 178) scale(.36)"/>
+    <use href="#grove" transform="translate(682 187) scale(.27)"/><use href="#grove" transform="translate(720 190) scale(.23)"/>
+    <path d="M0 159l339 26 89 15 157-8 165 22H0z"/>
+  </g>
+  <g fill="#0d292e">
+    <path d="M0 182l122 20 105 6 126 24 175 23-163 8 63 27H0zm1100-35-94 41-103 21-131 27-85 19 51 6-204 29h566z"/>
+    <use href="#grove" transform="translate(0 116) scale(.95)"/><use href="#grove" transform="translate(90 148) scale(.72)"/>
+    <use href="#grove" transform="translate(157 166) scale(.58)"/><use href="#grove" transform="translate(238 185) scale(.5)"/>
+    <use href="#grove" transform="translate(313 201) scale(.37)"/><use href="#grove" transform="translate(942 96) scale(1.16)"/>
+    <use href="#pine" transform="translate(1052 9) scale(2.25)"/><use href="#pine" transform="translate(1098 60) scale(1.8)"/>
+    <use href="#pine" transform="translate(771 145) scale(.95)"/>
+  </g>
+  <path fill="#ff874d" d="M800 247l58-83 74 12 55 70-103 16Z"/>
+  <path fill="#ffdb78" d="M800 247l58-83 26 98z"/>
+  <path fill="#452d33" d="M818 250l39-69-2 76Z"/>
+  <path fill="none" stroke="#ffd582" stroke-width="2" d="M788 250l70-86 74 12 68 67"/>
+  <g font-family="Verdana, sans-serif" fill="#fff2d2">
+    <text x="51" y="54" font-size="19" font-weight="bold" letter-spacing="4" fill="#ffce7c">AI IN THE BACKCOUNTRY</text>
+    <text x="46" y="138" font-size="69" font-weight="bold" letter-spacing="-3">Survival Bench</text>
+  </g>
+</svg>
