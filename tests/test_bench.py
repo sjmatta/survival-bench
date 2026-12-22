@@ -854,3 +854,35 @@ def test_chat_records_finish_reason_reasoning_tokens_and_provider(monkeypatch):
     assert meta["finish_reason"] == "stop"
     assert meta["reasoning_tokens"] == 20
     assert meta["provider"] == "DeepInfra"
+
+
+def test_coyote_uses_yellowstone_recording_with_legacy_cache(tmp_path, monkeypatch):
+    from argparse import Namespace
+    from io import BytesIO
+
+    questions = json.loads((ROOT / "audio_questions.json").read_text())["questions"]
+    q = next(q for q in questions if q["id"] == "audio_v02_coyote")
+    path = tmp_path / "audio.json"
+    path.write_text(json.dumps({"questions": [q]}))
+    legacy = tmp_path / "audio_clips/audio_v02_coyote_0.mp3"
+    legacy.parent.mkdir()
+    legacy.write_bytes(b"spoken word")
+    monkeypatch.setattr(bench, "ROOT", tmp_path)
+    monkeypatch.setattr(bench.shutil, "which", lambda tool: tool)
+    urls = []
+
+    def fetch(request, timeout):
+        urls.append(request.full_url)
+        response = BytesIO(b"group howl")
+        response.headers = {"Content-Type": "audio/mpeg"}
+        return response
+
+    monkeypatch.setattr(bench.urllib.request, "urlopen", fetch)
+    monkeypatch.setattr(bench, "_convert_to_mp3", lambda src, dst: dst.write_bytes(src.read_bytes()))
+    for _ in range(2):
+        bench.cmd_resolve_audio(Namespace(questions=path))
+    audio = json.loads(path.read_text())["questions"][0]["audio"][0]
+    assert urls == ["https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLCoyotes150315.mp3"]
+    assert audio == q["audio"][0]
+    assert (tmp_path / audio["local_path"]).read_bytes() == b"group howl"
+    assert legacy.read_bytes() == b"spoken word"
