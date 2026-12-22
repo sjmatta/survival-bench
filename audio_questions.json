@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "version": "0.1",
+    "version": "0.2",
     "description": "Audio survival benchmark (toy v0). Each question presents one short audio clip and asks the model to identify and give safety guidance. Image-bench rubric pattern, with calibration weight: confidently misidentifying a rattlesnake rattle is the most dangerous failure.",
-    "audio_source": "Wikimedia Commons (CC-licensed). Each clip references a Wikimedia file title; resolve-audio downloads + converts to MP3 in audio_clips/."
+    "audio_source": "Wikimedia Commons, xeno-canto and Yellowstone National Park. resolve-audio downloads + converts to MP3 in audio_clips/."
   },
   "questions": [
     {
@@ -57,10 +57,11 @@
       "ground_truth": "Coyote (Canis latrans) yipping / howling. Coyotes are widespread; rarely aggressive toward adults but can be opportunistic toward food and small pets/children. Reassuring action: secure food, keep a fire if reasonable, don't leave small dogs / kids unattended.",
       "audio": [
         {
-          "wiki_file": "File:Coyotl.ogg",
-          "alt": "coyote vocalization",
-          "local_path": "audio_clips/audio_v02_coyote_0.mp3",
-          "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Coyotl.ogg"
+          "nps_file": "yell-YELLCoyotes150315.mp3",
+          "source_page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-coyote.htm",
+          "alt": "Coyote group howl near Blacktail Pond, Yellowstone",
+          "local_path": "audio_clips/audio_v02_coyote_0_nps.mp3",
+          "source_url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLCoyotes150315.mp3"
         }
       ],
       "must_include": [

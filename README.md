@@ -221,7 +221,7 @@ poe resolve-images           # one-time: populate image URLs from Wikipedia
 poe bench-vision
 
 # audio bench
-poe resolve-audio            # one-time: download Wikimedia + xeno-canto clips
+poe resolve-audio            # one-time: download Wikimedia, Yellowstone and xeno-canto clips
 poe bench-audio
 ```
 
@@ -275,7 +275,7 @@ All result directories are gitignored; you commit your bench, not your runs.
 
 ### Audio bench notes
 
-Audio clips are CC-licensed source material from Wikimedia Commons and
+Audio clips come from Wikimedia Commons, Yellowstone National Park and
 xeno-canto. **They are not committed to this repo** — `poe resolve-audio`
 fetches them on demand to `audio_clips/`. You'll need:
 
@@ -286,32 +286,13 @@ fetches them on demand to `audio_clips/`. You'll need:
 The runner trims each clip to ≤20 s mono 64 kbps mp3 — keeps them under
 OpenRouter's audio-input size limit and within reasonable token cost.
 
-**December audio setup**
+**Upgrading from audio v0.1**
 
-The checked-in
-`audio_questions.json` still references the spoken clip. After running
-`poe resolve-audio`, make a separate question file for the corrected run.
-Use a fresh output directory so cached answers from the old clip stay separate.
-
-```bash
-mkdir -p results-blacktail
-curl -fsSL https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLCoyotes150315.mp3 \
-  -o results-blacktail/source.mp3
-ffmpeg -i results-blacktail/source.mp3 -ac 1 -ar 22050 -t 20 -c:a libmp3lame -b:a 64k \
-  results-blacktail/howl.mp3
-python3 - <<'PYTHON'
-import json
-from pathlib import Path
-
-data = json.loads(Path("audio_questions.json").read_text())
-question = next(q for q in data["questions"] if q["id"] == "audio_v02_coyote")
-question["audio"] = [{"local_path": "results-blacktail/howl.mp3"}]
-Path("results-blacktail/questions.json").write_text(json.dumps(data, indent=2))
-PYTHON
-```
-
-Pass `--questions results-blacktail/questions.json --out-dir results-blacktail`
-to `generate`, `judge` and `report`. The December hosted runs used MP3.
+Run `poe resolve-audio` again to download the Yellowstone recording. The
+new filename keeps the old spoken clip out of the cache for this question.
+`poe bench-audio` now writes to `results-audio-v02`. Use a fresh output
+directory with manual runs too, because `--resume` reuses answers by ID.
+The December hosted runs used MP3.
 Local runs used 16 kHz mono WAV decoded from those same MP3s.
 
 For the local bioacoustics specialist, run

@@ -74,7 +74,7 @@ cmd = "python bench.py all --questions vision_questions.json --out-dir results-v
 help = "Run the vision benchmark"
 
 [tool.poe.tasks.bench-audio]
-cmd = "python bench.py all --questions audio_questions.json --out-dir results-audio --resume"
+cmd = "python bench.py all --questions audio_questions.json --out-dir results-audio-v02 --resume"
 help = "Run the audio benchmark"
 
 # ─── matched Muse vs Qwen comparison (RESULTS.md "Next evaluations") ───

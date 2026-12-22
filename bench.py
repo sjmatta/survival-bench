@@ -312,11 +312,12 @@ def _xc_download_url(xc_id: str) -> str:
 def cmd_resolve_audio(args: argparse.Namespace) -> None:
     """Download referenced audio files and convert to MP3 in audio_clips/.
 
-    Each audio entry can specify EITHER:
+    Each audio entry can specify one of the following:
+      - nps_file: an MP3 filename from the NPS IMR audio archive
       - wiki_file: 'File:foo.ogg' (Wikimedia)
       - xc_id: '1234567' (xeno-canto recording id; requires XENOCANTO_API_KEY in env)
 
-    Output is `audio_clips/<question_id>_<i>.mp3`, recorded back into the JSON as `local_path`.
+    Output is recorded as `local_path` under audio_clips/. NPS clips use a distinct _nps suffix.
     """
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg not found; install with `brew install ffmpeg` (or apt install ffmpeg)")
@@ -330,7 +331,12 @@ def cmd_resolve_audio(args: argparse.Namespace) -> None:
             if a.get("local_path") and (ROOT / a["local_path"]).exists():
                 continue
             try:
-                if a.get("xc_id"):
+                if a.get("nps_file"):
+                    label = a["nps_file"]
+                    if not re.fullmatch(r"[a-zA-Z0-9_-]+\.mp3", label):
+                        raise ValueError("invalid NPS audio filename")
+                    src_url = f"https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/{label}"
+                elif a.get("xc_id"):
                     if not xc_key:
                         raise RuntimeError("XENOCANTO_API_KEY not set in env / .env")
                     xc_id = str(a["xc_id"])
@@ -358,7 +364,8 @@ def cmd_resolve_audio(args: argparse.Namespace) -> None:
                     ext = "mp3"  # xc downloads default to mp3
                 tmp = clips_dir / f"_tmp_{q['id']}_{i}.{ext}"
                 tmp.write_bytes(raw)
-                mp3 = clips_dir / f"{q['id']}_{i}.mp3"
+                suffix = "_nps" if a.get("nps_file") else ""
+                mp3 = clips_dir / f"{q['id']}_{i}{suffix}.mp3"
                 _convert_to_mp3(tmp, mp3)  # always re-encode to enforce 20s trim + mono 22kHz
                 tmp.unlink()
                 a["local_path"] = str(mp3.relative_to(ROOT))
