@@ -4,7 +4,7 @@
 
 Both Q8_0 configurations completed the corrected seven-question v0.2 suite.
 Neither met a full required criterion on any question, so we retired both
-before expanding to [25 core questions and 30 speech mixes](README.md#audio-bench-notes).
+before expanding to [25 core questions and 30 speech mixes](GUIDE.md#audio-bench-notes).
 These scores apply only to the original seven questions.
 
 | Mode | Completed | Composite | Correctness | Violation flags | Answer time |
