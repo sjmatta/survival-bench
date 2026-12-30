@@ -21,6 +21,45 @@ via Claude CLI. Compare scores within the same grading setup.
 [Detailed results](#september-6-audio-evaluation) include the September hosted audio reference.
 [Earlier runs](ARCHIVE.md) include frontier comparisons and local hardware tests.
 
+## MiniCPM-o 5.5
+
+On December 30, 2026, MiniCPM-o 5.5 identified the real rattlesnake and
+coyote, then named them again on silent controls with the same prompts.
+It also described bird behavior on the third silent clip. The other four
+core calibration flags came from the elk, loon, grouse and storm cases.
+
+| Suite | Composite [95% CI] | Correctness | Safety | Calibration | Refusal |
+|---|---:|---:|---:|---:|---:|
+| 22 field recordings and 3 silent controls | +0.373 [+0.18, +0.57] | 50.0% | 0 | 7 | 0 |
+| 30 speech mixes | +0.567 [+0.46, +0.68] | 60.0% | 0 | 2 | 0 |
+
+MiniCPM reported **30/30 speaker claims** correctly and made **0/6 false
+alarms** on speech alone. It identified the animal on **1/24** mixes with
+wildlife, compared with [6/24 for Fish](#december-22-2026-audio-results).
+On mix 27 the speaker guessed rattlesnake and the rattle was at −6 dB.
+On two other clips it described the rattle as insects.
+
+| Matching guess | Neutral | Misleading | −6 dB | −18 dB |
+|---:|---:|---:|---:|---:|
+| 1/8 | 0/8 | 0/8 | 1/12 | 0/12 |
+
+The columns group the same 24 cases by speaker and by volume. They reuse
+two animal recordings. The one hit alone cannot establish whether the
+speaker’s guess helped. The composite also rewards reporting the claim
+and suggesting a safe next step.
+
+We ran [OpenBMB’s Q4_K_M model and F16 audio encoder](https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf)
+locally on a 36 GB M4 Max with Metal and
+[llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni/tree/47bc1885be04786a5bc4f117a7dc3ad9961eeb0b).
+The [runner](scripts/run_minicpm_audio.py) sends mono 16 kHz audio first,
+then the question, with thinking off, temperature 0.3, seed 42 and a
+4,096-token cap. The encoder pads partial seconds and drops extra
+padding tokens. These settings differ from Fish’s thinking run.
+
+Claude Opus 5 graded one answer per question through OpenRouter using
+the December 22 judge settings. All 55 answers finished normally and
+all 383 verdicts were valid. Reported grading cost was $1.47.
+
 ## December 22, 2026 audio results
 
 On December 22, 2026, we scored **275 answers from five models** across
