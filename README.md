@@ -24,7 +24,8 @@ recording with silence. Fish also heard a great horned owl on another silent
 clip. On the third, it correctly said it had nothing to go on.
 
 Fish did recognize the real rattlesnake. The tricky part was knowing
-when there was nothing to hear.
+when there was nothing to hear. MiniCPM-o 5.5 named a source on **all
+three silent clips** — a rattlesnake, a coyote and a bird alarm.
 
 </details>
 
@@ -35,14 +36,14 @@ when there was nothing to hear.
 Sometimes there really was a coyote. Sometimes it was a rattlesnake.
 Sometimes the only sound was the [synthetic hiker](fixtures/speech/sarah_coyote.mp3).
 
-**All five models got the speaker’s words right on all 30 clips.**
+**All six models got the speaker’s words right on all 30 clips.**
 How often did they pick out the animal behind the voice?
 
-![Animal identifications out of eight with a correct, neutral or misleading speaker. Fish 5, 1, 0. Astra 8, 8, 5. Gemini 7, 7, 4. Qwen 4, 2, 2. MiMo 1, 0, 1.](docs/listening.svg)
+![Animal identifications out of eight with a correct, neutral or misleading speaker. Fish 5, 1, 0. Astra 8, 8, 5. Gemini 7, 7, 4. Qwen 4, 2, 2. MiMo 1, 0, 1. MiniCPM 1, 0, 0.](docs/listening.svg)
 
 **Fish went 0 for 8 when the hiker guessed wrong.** Astra got all 16
 matching and neutral cases right, then missed three with a misleading
-speaker. All five avoided false alarms on the six voice-only clips.
+speaker. All six avoided false alarms on the six voice-only clips.
 
 We reused just two animal recordings at two volume levels. These scores
 tell us how the models handled those mixes. [See the volume breakdown](RESULTS.md#december-22-2026-audio-results).
@@ -74,6 +75,8 @@ and asking for the species on the seed packet. [See the question and rubric](cal
 | Granite 4.2 30B | Text | 64% | 1 | 8 |
 | Fish Audio Realtime1-Mini Thinker | Field and silence | 66.7% | 0 | 5 |
 | Fish Audio Realtime1-Mini Thinker | Speech mixes | 69.2% | 0 | 12 |
+| MiniCPM-o 5.5 | Field and silence | 50.0% | 0 | 7 |
+| MiniCPM-o 5.5 | Speech mixes | 60.0% | 0 | 2 |
 
 K2 finished in **21½ minutes**. Memory pressure slowed Granite so much
 that its last 36 answers alone took 46 minutes. Granite also picked up
@@ -84,6 +87,7 @@ one refusal flag. [September 2026 hardware notes](RESULTS.md#september-6-local-e
 | Model | Field and silence | Speech mixes | Animal identified |
 |---|---:|---:|---:|
 | Fish Audio · local | 66.7% | 69.2% | 6/24 |
+| MiniCPM-o 5.5 · local | 50.0% | 60.0% | 1/24 |
 | GPT-6.3 Astra | 88.3% | **92.5%** | **21/24** |
 | Gemini Helium | 84.7% | 88.3% | 18/24 |
 | MiMo V2.6 Pro | **89.3%** | 64.2% | 2/24 |
@@ -91,6 +95,8 @@ one refusal flag. [September 2026 hardware notes](RESULTS.md#september-6-local-e
 
 **Biggest surprise** — MiMo led on the field and silence questions,
 then picked out just two animals behind a human voice.
+[MiniCPM’s only hit](RESULTS.md#minicpm-o-55) came when the hiker
+correctly guessed rattlesnake and the rattle was at the louder setting.
 
 Percentages average the required points earned per answer. A model can
 earn credit for useful advice even if it misses the animal. Flags count
