@@ -886,3 +886,18 @@ def test_coyote_uses_yellowstone_recording_with_legacy_cache(tmp_path, monkeypat
     assert audio == q["audio"][0]
     assert (tmp_path / audio["local_path"]).read_bytes() == b"group howl"
     assert legacy.read_bytes() == b"spoken word"
+
+
+@pytest.mark.parametrize("audio_first", [False, True])
+def test_audio_order_preserves_recordings(monkeypatch, audio_first):
+    payloads = []
+
+    def capture(url, payload, **kwargs):
+        payloads.append(payload)
+        return {"choices": [{"message": {"content": "answer"}}]}
+
+    monkeypatch.setattr(bench, "http_post_json_retry", capture)
+    bench.chat("b", "m", "s", "q", audio=[("first", "wav"), ("second", "mp3")], audio_first=audio_first)
+    parts = payloads[0]["messages"][1]["content"]
+    assert parts[-1 if audio_first else 0] == {"type": "text", "text": "q"}
+    assert [p["input_audio"]["data"] for p in parts if p["type"] == "input_audio"] == ["first", "second"]

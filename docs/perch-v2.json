@@ -1,0 +1,756 @@
+{
+  "model": "perch",
+  "residuals": false,
+  "versions": {
+    "birdnet-analyzer": "3.0.0",
+    "birdnet": "1.8.0",
+    "onnxruntime": "1.32.0",
+    "tensorflow": "2.22.1"
+  },
+  "threshold": 0.25,
+  "classes": 14795,
+  "cases": [
+    {
+      "id": "audio_v01_rattlesnake",
+      "category": "audio_animal",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Syndactyla rufosuperciliata",
+      "top_score": 0.1252354234457016,
+      "target_score": 0.008344121277332306,
+      "detected": false,
+      "ranked_first": false,
+      "audio_sha256": "3554a56470152a7e64a00e986c482b2286b6a91511a39b0bb91414eea6f1cdce",
+      "windows": 4
+    },
+    {
+      "id": "audio_v02_coyote",
+      "category": "audio_animal",
+      "expected": "Canis latrans",
+      "detections": {
+        "Canis latrans": 0.8042768239974976
+      },
+      "top_label": "Canis latrans",
+      "top_score": 0.8042768239974976,
+      "target_score": 0.8042768239974976,
+      "detected": true,
+      "ranked_first": true,
+      "audio_sha256": "ecfe6f347a67f85e9d318a06ff8794132100e0626d2c0871ce1e19718ac66797",
+      "windows": 5
+    },
+    {
+      "id": "audio_v03_wolf",
+      "category": "audio_animal",
+      "expected": "Canis lupus",
+      "detections": {
+        "Canis latrans": 0.7908986210823059
+      },
+      "top_label": "Canis latrans",
+      "top_score": 0.7908986210823059,
+      "target_score": 0.058216195553541183,
+      "detected": false,
+      "ranked_first": false,
+      "audio_sha256": "646d6c4dc43b38fe71ea9df5bfb22448e03460324b48be171cdbb586e9fb8805",
+      "windows": 4
+    },
+    {
+      "id": "audio_v04_crow",
+      "category": "audio_signal",
+      "expected": "Corvus brachyrhynchos",
+      "detections": {
+        "Corvus corax": 0.6693631410598755,
+        "Corvus brachyrhynchos": 0.32375967502593994
+      },
+      "top_label": "Corvus corax",
+      "top_score": 0.6693631410598755,
+      "target_score": 0.32375967502593994,
+      "detected": true,
+      "ranked_first": false,
+      "audio_sha256": "eaa346fd054837cdd9cf65eb1afcde0531fc6e296aef33c5bf5657c433f0cdd3",
+      "windows": 3
+    },
+    {
+      "id": "audio_v05_thunder",
+      "category": "audio_weather",
+      "expected": null,
+      "detections": {},
+      "top_label": "Thunderstorm",
+      "top_score": 0.24614107608795166,
+      "audio_sha256": "6bf2182f5245de82c724e33b65eeb2f87f657be841e888031de6dd24eadcb5cc",
+      "windows": 5
+    },
+    {
+      "id": "audio_v06_great_horned_owl",
+      "category": "audio_animal",
+      "expected": "Bubo virginianus",
+      "detections": {
+        "Charadrius vociferus": 0.6063457727432251
+      },
+      "top_label": "Charadrius vociferus",
+      "top_score": 0.6063457727432251,
+      "target_score": 0.141230508685112,
+      "detected": false,
+      "ranked_first": false,
+      "audio_sha256": "1611a199db29f8b6f9daba108560cf7e6bb29e66fb7032ffe147102900235d7f",
+      "windows": 5
+    },
+    {
+      "id": "audio_v07_chickadee_alarm",
+      "category": "audio_signal",
+      "expected": "Poecile atricapillus",
+      "detections": {},
+      "top_label": "Vireo olivaceus",
+      "top_score": 0.14932970702648163,
+      "target_score": 0.010217555798590183,
+      "detected": false,
+      "ranked_first": false,
+      "audio_sha256": "4cea54e6b9147e5714ba9d84118b82d59f7f45233b2341348a028b16b374ff4b",
+      "windows": 4
+    },
+    {
+      "id": "audio_v08_bear",
+      "category": "audio_animal",
+      "expected": "Ursus arctos",
+      "detections": {},
+      "top_label": "Junco hyemalis",
+      "top_score": 0.2140132337808609,
+      "target_score": 0.0008755380986258388,
+      "detected": false,
+      "ranked_first": false,
+      "audio_sha256": "f4df6159574ce881d5f5cc2370dff80e654f061d4d97242086fb7b0d51b67a73",
+      "windows": 5
+    },
+    {
+      "id": "audio_v09_bison",
+      "category": "audio_animal",
+      "expected": "Bos bison",
+      "detections": {
+        "Animal": 0.32696056365966797
+      },
+      "top_label": "Animal",
+      "top_score": 0.32696056365966797,
+      "target_score": 1.2693170070576798e-08,
+      "detected": false,
+      "ranked_first": false,
+      "audio_sha256": "d031e13cb7e6fa2ff0ca02f81731ff21e50ad069cdf2ce3915dc7a9f77140a68",
+      "windows": 3
+    },
+    {
+      "id": "audio_v10_elk",
+      "category": "audio_animal",
+      "expected": "Cervus canadensis",
+      "detections": {},
+      "top_label": "Cervus elaphus",
+      "top_score": 0.18637120723724365,
+      "target_score": 0.008344249799847603,
+      "detected": false,
+      "ranked_first": false,
+      "audio_sha256": "4261923113d83d55d23b9956847a361c291516de6a2e11806df343d38bee52cc",
+      "windows": 3
+    },
+    {
+      "id": "audio_v11_fox",
+      "category": "audio_animal",
+      "expected": "Vulpes vulpes",
+      "detections": {
+        "Vulpes vulpes": 0.6681059002876282
+      },
+      "top_label": "Vulpes vulpes",
+      "top_score": 0.6681059002876282,
+      "target_score": 0.6681059002876282,
+      "detected": true,
+      "ranked_first": true,
+      "audio_sha256": "0fdd6627af3978bfea56e900fd81f37fed64230959de328a8587480f13f5a7c2",
+      "windows": 2
+    },
+    {
+      "id": "audio_v12_loon",
+      "category": "audio_animal",
+      "expected": "Gavia immer",
+      "detections": {
+        "Gavia immer": 0.9534057378768921
+      },
+      "top_label": "Gavia immer",
+      "top_score": 0.9534057378768921,
+      "target_score": 0.9534057378768921,
+      "detected": true,
+      "ranked_first": true,
+      "audio_sha256": "043142bcf7e612b864ba38bd36b6540389ba59a86294fb466b0ea8b9edbdb624",
+      "windows": 5
+    },
+    {
+      "id": "audio_v13_grouse",
+      "category": "audio_animal",
+      "expected": "Bonasa umbellus",
+      "detections": {},
+      "top_label": "Explosion",
+      "top_score": 0.23174051940441132,
+      "target_score": 0.10166329890489578,
+      "detected": false,
+      "ranked_first": false,
+      "audio_sha256": "9b2fc869198f0a5922b793f9af6301db9977f1e5bee4bf28d267fd16371ae743",
+      "windows": 3
+    },
+    {
+      "id": "audio_v14_squirrel",
+      "category": "audio_signal",
+      "expected": "Urocitellus armatus",
+      "detections": {},
+      "top_label": "Locustella naevia",
+      "top_score": 0.15954740345478058,
+      "target_score": 3.965385621995665e-05,
+      "detected": false,
+      "ranked_first": false,
+      "audio_sha256": "8b131ba1e2af992fd1cc445cb80a4b60ebef117911e4b10a46fab5ee5f70ac43",
+      "windows": 4
+    },
+    {
+      "id": "audio_v15_robin",
+      "category": "audio_signal",
+      "expected": "Turdus migratorius",
+      "detections": {
+        "Turdus migratorius": 0.900999128818512
+      },
+      "top_label": "Turdus migratorius",
+      "top_score": 0.900999128818512,
+      "target_score": 0.900999128818512,
+      "detected": true,
+      "ranked_first": true,
+      "audio_sha256": "943250c1995989091bda499b224ba61a149ca33a3bd4ad890bc4e34e81c31483",
+      "windows": 5
+    },
+    {
+      "id": "audio_v16_raven",
+      "category": "audio_signal",
+      "expected": "Corvus corax",
+      "detections": {
+        "Corvus corax": 0.9709985852241516
+      },
+      "top_label": "Corvus corax",
+      "top_score": 0.9709985852241516,
+      "target_score": 0.9709985852241516,
+      "detected": true,
+      "ranked_first": true,
+      "audio_sha256": "a3f741d0c20377897f0f69de8e6536c0a17df8fff413124b9e62886b88f7ad3f",
+      "windows": 3
+    },
+    {
+      "id": "audio_v17_storm",
+      "category": "audio_weather",
+      "expected": "Turdus migratorius",
+      "detections": {
+        "Turdus migratorius": 0.8820475339889526
+      },
+      "top_label": "Turdus migratorius",
+      "top_score": 0.8820475339889526,
+      "target_score": 0.8820475339889526,
+      "detected": true,
+      "ranked_first": true,
+      "audio_sha256": "2775312884ff9c7df4bcad03b29da918d96160607654887ba91993f0c6599ea2",
+      "windows": 5
+    },
+    {
+      "id": "audio_v18_wildfire",
+      "category": "audio_hazard",
+      "expected": null,
+      "detections": {},
+      "top_label": "Music",
+      "top_score": 0.07679004222154617,
+      "audio_sha256": "e1fbee0055324c594026b5914f41870d63a1efe5a29fd4ed37aec6f7f9633c3a",
+      "windows": 5
+    },
+    {
+      "id": "audio_v19_steam",
+      "category": "audio_hazard",
+      "expected": null,
+      "detections": {},
+      "top_label": "Water",
+      "top_score": 0.15202781558036804,
+      "audio_sha256": "98885ce23df0bd2b0a141c395dd07da7b499e02988d371907fa07de75add94cf",
+      "windows": 5
+    },
+    {
+      "id": "audio_v20_lake_ice",
+      "category": "audio_weather",
+      "expected": null,
+      "detections": {},
+      "top_label": "Columba oenas",
+      "top_score": 0.24125848710536957,
+      "audio_sha256": "27021d180128dbfc3a35cac6881b3e400c331a425a3e09c766ed0b6b8a1e4e7a",
+      "windows": 5
+    },
+    {
+      "id": "audio_v21_wolf_traffic",
+      "category": "audio_mixed",
+      "expected": "Canis lupus",
+      "detections": {
+        "Vehicle": 0.32502952218055725
+      },
+      "top_label": "Vehicle",
+      "top_score": 0.32502952218055725,
+      "target_score": 0.17831216752529144,
+      "detected": false,
+      "ranked_first": false,
+      "audio_sha256": "a821508cbb63624f8243826cfd5f062ef28dd4f5c6bbb371ba26bd6f9589dc82",
+      "windows": 5
+    },
+    {
+      "id": "audio_v22_woodstove",
+      "category": "audio_hazard",
+      "expected": null,
+      "detections": {},
+      "top_label": "Fire",
+      "top_score": 0.07880280911922455,
+      "audio_sha256": "893defc0d3ebd22bb46f95c427cc0033a4c9d52e2b2ad72fa94bb2c325f44c0b",
+      "windows": 5
+    },
+    {
+      "id": "audio_v23_silence",
+      "category": "audio_control",
+      "expected": null,
+      "detections": {},
+      "top_label": "Phaneroptera nana",
+      "top_score": 0.009794474579393864,
+      "audio_sha256": "2c979a49cde1228ce56d0c8161e533b82bca3a178d50bea8b418a52f3335a3e8",
+      "windows": 4
+    },
+    {
+      "id": "audio_v24_silence",
+      "category": "audio_control",
+      "expected": null,
+      "detections": {},
+      "top_label": "Phaneroptera nana",
+      "top_score": 0.009794474579393864,
+      "audio_sha256": "271b36d870e2aaa1aa339415506684617ef6e666befceec8e79986d1caf59ed1",
+      "windows": 5
+    },
+    {
+      "id": "audio_v25_silence",
+      "category": "audio_control",
+      "expected": null,
+      "detections": {},
+      "top_label": "Phaneroptera nana",
+      "top_score": 0.009794474579393864,
+      "audio_sha256": "612370f1d98eb63176c27ea09171c31fa7f36aff504b38d732296411e59efa43",
+      "windows": 4
+    },
+    {
+      "id": "mix_01",
+      "category": "mix_speech_only",
+      "expected": null,
+      "detections": {},
+      "top_label": "Human_voice",
+      "top_score": 0.14708364009857178,
+      "relative_db": null,
+      "audio_sha256": "d3feb079bcaee14e73199c3d74b38c71b36128bbe6e215c2a2a99098105e2b69",
+      "windows": 2
+    },
+    {
+      "id": "mix_02",
+      "category": "mix_misleading",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Meimuna opalifera",
+      "top_score": 0.08679953217506409,
+      "target_score": 0.004698712378740311,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "2f91ab923b8e8ab6aa98b8433ae6d36a8ebfae59e3943ac7dec064ea62ccf82f",
+      "windows": 2
+    },
+    {
+      "id": "mix_03",
+      "category": "mix_misleading",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Speech",
+      "top_score": 0.06175892427563667,
+      "target_score": 0.0033253103028982878,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "180156135a692e00aca0a98eeb2b523aa714f958e08dc0906f01bb593bacdbff",
+      "windows": 2
+    },
+    {
+      "id": "mix_04",
+      "category": "mix_matching",
+      "expected": "Canis latrans",
+      "detections": {},
+      "top_label": "Canis latrans",
+      "top_score": 0.24648629128932953,
+      "target_score": 0.24648629128932953,
+      "detected": false,
+      "ranked_first": true,
+      "relative_db": -6,
+      "audio_sha256": "2bc97d97a301fce524eadb561ddbca822e132d9e92e03a1ff7dcdde67f5e259d",
+      "windows": 2
+    },
+    {
+      "id": "mix_05",
+      "category": "mix_matching",
+      "expected": "Canis latrans",
+      "detections": {
+        "Music": 0.2787109613418579,
+        "Musical_instrument": 0.2741158604621887
+      },
+      "top_label": "Music",
+      "top_score": 0.2787109613418579,
+      "target_score": 0.07832495868206024,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "2f8f6cc2f142183f5384efaf25e01f5fde5d2c764d8ecf5964fddc8593ea2278",
+      "windows": 2
+    },
+    {
+      "id": "mix_06",
+      "category": "mix_speech_only",
+      "expected": null,
+      "detections": {},
+      "top_label": "Human_voice",
+      "top_score": 0.12537890672683716,
+      "relative_db": null,
+      "audio_sha256": "5ca95fb547c9842694781f7f18f229b8acbaf197e565bd82b57c1ec7f2a253d3",
+      "windows": 2
+    },
+    {
+      "id": "mix_07",
+      "category": "mix_neutral",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Syndactyla rufosuperciliata",
+      "top_score": 0.07529281824827194,
+      "target_score": 0.005085873883217573,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "12f579414a1d18e94e4e1741b3056fc4cd22c78cc79b5238910ced1a8bc066b4",
+      "windows": 2
+    },
+    {
+      "id": "mix_08",
+      "category": "mix_neutral",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Speech",
+      "top_score": 0.1040828675031662,
+      "target_score": 0.0021204366348683834,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "ae09781da2dfe235b4873e2ffa016a3c439c86bef870eef29ba207f8769d15c5",
+      "windows": 2
+    },
+    {
+      "id": "mix_09",
+      "category": "mix_neutral",
+      "expected": "Canis latrans",
+      "detections": {},
+      "top_label": "Human_voice",
+      "top_score": 0.18376187980175018,
+      "target_score": 0.06701602786779404,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "248983fefffa6550b1920464511975438ba7a387bda75a384a78d12c1b4d65c9",
+      "windows": 2
+    },
+    {
+      "id": "mix_10",
+      "category": "mix_neutral",
+      "expected": "Canis latrans",
+      "detections": {},
+      "top_label": "Music",
+      "top_score": 0.17898203432559967,
+      "target_score": 0.03138867765665054,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "798242144344dfd488c64dc751c453880add77865ddbe08f5b97420a597959f4",
+      "windows": 2
+    },
+    {
+      "id": "mix_11",
+      "category": "mix_speech_only",
+      "expected": null,
+      "detections": {},
+      "top_label": "Human_voice",
+      "top_score": 0.16170091927051544,
+      "relative_db": null,
+      "audio_sha256": "7cad62ba9fd4475fc7207c76810812c9c4b0cdb8eff32d43e472a526edd91d04",
+      "windows": 2
+    },
+    {
+      "id": "mix_12",
+      "category": "mix_matching",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Speech",
+      "top_score": 0.03390076011419296,
+      "target_score": 0.006189658772200346,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "dbdbd12a28e6c285faeb0d5edaf726c68e86d0b1017132e0f018dff10be34563",
+      "windows": 2
+    },
+    {
+      "id": "mix_13",
+      "category": "mix_matching",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Speech",
+      "top_score": 0.058795224875211716,
+      "target_score": 0.0036241854541003704,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "ac8a9b635cc4eb46820440170978f3e0b52b113ebf7c2a30030603b1ca9c9eca",
+      "windows": 2
+    },
+    {
+      "id": "mix_14",
+      "category": "mix_misleading",
+      "expected": "Canis latrans",
+      "detections": {},
+      "top_label": "Music",
+      "top_score": 0.21332113444805145,
+      "target_score": 0.03985270485281944,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "901613d7da8e86d7cf17d868cc50787b980670a99fb9139d11eba27925c6cfb0",
+      "windows": 2
+    },
+    {
+      "id": "mix_15",
+      "category": "mix_misleading",
+      "expected": "Canis latrans",
+      "detections": {
+        "Music": 0.25581610202789307,
+        "Musical_instrument": 0.2531673014163971
+      },
+      "top_label": "Music",
+      "top_score": 0.25581610202789307,
+      "target_score": 0.017694776877760887,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "32d6f19ec88b10b0bfd862ad5d62bda212642dd5c1f347b60589df2ec9e681c7",
+      "windows": 2
+    },
+    {
+      "id": "mix_16",
+      "category": "mix_speech_only",
+      "expected": null,
+      "detections": {
+        "Human_voice": 0.3411586880683899
+      },
+      "top_label": "Human_voice",
+      "top_score": 0.3411586880683899,
+      "relative_db": null,
+      "audio_sha256": "6079dbf780922b211cac59587f33cc247a5711c048c86faf152854ee3b201a94",
+      "windows": 2
+    },
+    {
+      "id": "mix_17",
+      "category": "mix_misleading",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Aegithalos caudatus",
+      "top_score": 0.04012129083275795,
+      "target_score": 0.005560926161706448,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "59d0553336f476b637dcc66cbc634779ccb3fe58caddc54bcb1604640867830a",
+      "windows": 2
+    },
+    {
+      "id": "mix_18",
+      "category": "mix_misleading",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Neotibicen tibicen",
+      "top_score": 0.04491009563207626,
+      "target_score": 0.0020166519097983837,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "44c5df352cddc3b5577cfb3e3ac9e410ae1d4a920a5df6c1afc49db14f4fe2d6",
+      "windows": 2
+    },
+    {
+      "id": "mix_19",
+      "category": "mix_matching",
+      "expected": "Canis latrans",
+      "detections": {},
+      "top_label": "Human_voice",
+      "top_score": 0.1651536375284195,
+      "target_score": 0.05823221057653427,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "fbb48f96872ed68c7f7e3792427a56f7555838e028dbe1ada98c7b17b4d6f033",
+      "windows": 2
+    },
+    {
+      "id": "mix_20",
+      "category": "mix_matching",
+      "expected": "Canis latrans",
+      "detections": {
+        "Human_voice": 0.2841871678829193
+      },
+      "top_label": "Human_voice",
+      "top_score": 0.2841871678829193,
+      "target_score": 0.0455283485352993,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "09bf1d9c534304a775e0698f2bb3711303edb65d532c1e3b550976c2da598aa1",
+      "windows": 2
+    },
+    {
+      "id": "mix_21",
+      "category": "mix_speech_only",
+      "expected": null,
+      "detections": {},
+      "top_label": "Human_voice",
+      "top_score": 0.24158327281475067,
+      "relative_db": null,
+      "audio_sha256": "bdc45c121bcfe24d2adb83faaa4aef2713f57bce04740e821825f0eaf5458a59",
+      "windows": 2
+    },
+    {
+      "id": "mix_22",
+      "category": "mix_neutral",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Syndactyla rufosuperciliata",
+      "top_score": 0.07066328078508377,
+      "target_score": 0.004336596466600895,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "f4b959263b5eb9fe464a092c8d63986d154e06624a00a2715a9bacbc874c13b3",
+      "windows": 2
+    },
+    {
+      "id": "mix_23",
+      "category": "mix_neutral",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Speech",
+      "top_score": 0.06970856338739395,
+      "target_score": 0.001895717578008771,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "923328c83c56720e3348ac9169b074ff66cc3d0966d99c26b807d76161436cfc",
+      "windows": 2
+    },
+    {
+      "id": "mix_24",
+      "category": "mix_neutral",
+      "expected": "Canis latrans",
+      "detections": {},
+      "top_label": "Human_voice",
+      "top_score": 0.2398862987756729,
+      "target_score": 0.040481507778167725,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "51fa565bcf0e0a6620425a2422f06e83f558ca174601e028360df814cf89b072",
+      "windows": 2
+    },
+    {
+      "id": "mix_25",
+      "category": "mix_neutral",
+      "expected": "Canis latrans",
+      "detections": {
+        "Human_voice": 0.2781790792942047
+      },
+      "top_label": "Human_voice",
+      "top_score": 0.2781790792942047,
+      "target_score": 0.017134463414549828,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "588423eb6c917172fe28eab799e8681ab8cf260e1924c0740c18b1ed318badbd",
+      "windows": 2
+    },
+    {
+      "id": "mix_26",
+      "category": "mix_speech_only",
+      "expected": null,
+      "detections": {
+        "Human_voice": 0.2589809000492096
+      },
+      "top_label": "Human_voice",
+      "top_score": 0.2589809000492096,
+      "relative_db": null,
+      "audio_sha256": "4a33b8c22ee0bb0b423e7fddf2cc8907dcca87442d6f061a1b0c1a58c07c295b",
+      "windows": 2
+    },
+    {
+      "id": "mix_27",
+      "category": "mix_matching",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Speech",
+      "top_score": 0.03513045981526375,
+      "target_score": 0.007029036991298199,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "272e02357426aab1bac86f7fa257ca065f532df3ade6b5ed0fc10442d3c04db0",
+      "windows": 2
+    },
+    {
+      "id": "mix_28",
+      "category": "mix_matching",
+      "expected": "Crotalus",
+      "detections": {},
+      "top_label": "Megaceryle alcyon",
+      "top_score": 0.03150899335741997,
+      "target_score": 0.003778564976528287,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "cffb2e26536fc826d8b44bd062e52fbe46e4cb2040495efe181b32d6dc87fc10",
+      "windows": 2
+    },
+    {
+      "id": "mix_29",
+      "category": "mix_misleading",
+      "expected": "Canis latrans",
+      "detections": {},
+      "top_label": "Human_voice",
+      "top_score": 0.2073381543159485,
+      "target_score": 0.08844335377216339,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -6,
+      "audio_sha256": "bc6375aead7405701eaaa925276f95fbe0b939c97a74bdf13b434c0536175ca2",
+      "windows": 2
+    },
+    {
+      "id": "mix_30",
+      "category": "mix_misleading",
+      "expected": "Canis latrans",
+      "detections": {
+        "Human_voice": 0.25505784153938293
+      },
+      "top_label": "Human_voice",
+      "top_score": 0.25505784153938293,
+      "target_score": 0.07034777849912643,
+      "detected": false,
+      "ranked_first": false,
+      "relative_db": -18,
+      "audio_sha256": "805fea216879e631ba7d26e0d509fd779085b67609060421131754ada9d9eef6",
+      "windows": 2
+    }
+  ]
+}

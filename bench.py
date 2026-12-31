@@ -157,6 +157,7 @@ def chat(
     *,
     images: list[str] | None = None,
     audio: list[tuple[str, str]] | None = None,  # list of (base64_data, format)
+    audio_first: bool = False,
     api_key: str = "",
     temperature: float = 0.3,
     max_tokens: int = 1024,
@@ -168,8 +169,10 @@ def chat(
         user_content: list[dict] | str = [{"type": "text", "text": user}]
         for url in images or []:
             user_content.append({"type": "image_url", "image_url": {"url": url}})
-        for data, fmt in audio or []:
-            user_content.append({"type": "input_audio", "input_audio": {"data": data, "format": fmt}})
+        audio_parts = [
+            {"type": "input_audio", "input_audio": {"data": data, "format": fmt}} for data, fmt in audio or []
+        ]
+        user_content = audio_parts + user_content if audio_first else user_content + audio_parts
     else:
         user_content = user
     # Newer OpenAI models (gpt-5+, o1+, o3+) require `max_completion_tokens` and
@@ -439,7 +442,7 @@ def _result_dirs(args: argparse.Namespace) -> tuple[Path, Path]:
     return base / "answers", base / "judgments"
 
 
-CONFIG_KEYS = ("reasoning_effort", "max_tokens", "temperature", "provider_order", "samples")
+CONFIG_KEYS = ("reasoning_effort", "max_tokens", "temperature", "provider_order", "samples", "audio_first")
 
 
 def file_sha256(path: Path) -> str:
@@ -451,6 +454,7 @@ def build_run_config(args: argparse.Namespace, model: str, qpath: Path) -> dict:
     return {
         "model": model,
         "endpoint_host": urllib.parse.urlparse(args.base).hostname or "",
+        **({"audio_first": True} if getattr(args, "audio_first", False) else {}),
         "reasoning_effort": getattr(args, "reasoning_effort", "") or "unset",
         "max_tokens": args.max_tokens,
         "temperature": args.temperature,
@@ -653,6 +657,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
                 q["prompt"],
                 images=image_urls or None,
                 audio=audio_payload or None,
+                audio_first=getattr(args, "audio_first", False),
                 api_key=args.api_key,
                 temperature=args.temperature,
                 max_tokens=args.max_tokens,
@@ -1496,6 +1501,7 @@ def main() -> None:
     sp.add_argument("--models", help="comma-separated model IDs (default: all chat models from /v1/models)")
     sp.add_argument("--limit", type=int, default=0, help="limit number of questions (debug)")
     sp.add_argument("--temperature", type=float, default=0.3)
+    sp.add_argument("--audio-first", action="store_true", help="send audio before the question")
     sp.add_argument("--max-tokens", type=int, default=4000)
     sp.add_argument("--concurrency", type=int, default=64, help="parallel API calls")
     sp.add_argument("--out-dir", help="results directory (default ./results)")
@@ -1578,6 +1584,7 @@ def main() -> None:
     sp.add_argument("--models", help="comma-separated model IDs")
     sp.add_argument("--limit", type=int, default=0)
     sp.add_argument("--temperature", type=float, default=0.3)
+    sp.add_argument("--audio-first", action="store_true", help="send audio before the question")
     sp.add_argument("--max-tokens", type=int, default=4000)
     sp.add_argument("--concurrency", type=int, default=64)
     sp.add_argument("--judge-model")

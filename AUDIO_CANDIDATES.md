@@ -1,4 +1,76 @@
-# Audio evaluation candidates — September 6–15, 2026
+# Local audio experiments
+
+## December 30, 2026 shortlist
+
+All three ran on a 36 GB M4 Max. The most promising follow-up is to
+test BirdNET on both the original mix and the audio left after removing
+speech. Freeze the rule before testing on new animals, voices and
+speech-only controls.
+
+| Experiment | What happened |
+|---|---|
+| [SAM Audio + BirdNET](RESULTS.md#sam-audio-small-with-birdnet-30) | Removing speech alone lost two hits overall. Combining passes added four, all below the top guess. |
+| [Perch 2.0](RESULTS.md#perch-20-listening-test) | No new first-place species identifications over BirdNET. |
+| [Qwen3-Omni Thinking](RESULTS.md#qwen3-omni-thinking) | Tied Fish at 6/24, all six with a correct hint. Described sounds on all three silent clips. |
+
+The original hypotheses and success criteria follow.
+
+### 1. Meta SAM Audio Small with BirdNET 3.0
+
+[BirdNET](RESULTS.md#birdnet-30-listening-test) scored the lone coyote
+at 0.823, then reported a siren on all 12 coyote mixes. It found the
+coyote in only one. [SAM Audio](https://ai.meta.com/research/samaudio)
+can separate speech and return the remaining audio. A community
+[MLX build](https://huggingface.co/mlx-community/sam-audio-small-fp16)
+documents both outputs for Apple silicon.
+
+Ask for “speech” on all 30 mixes. Give only the residual to the unchanged
+BirdNET runner. Never name either animal in the separation prompt.
+Compare raw and separated clips in pairs at the same 0.25 threshold.
+Look for more coyote hits across both voices, preserve at least 6/12
+rattlesnake hits and require zero animal alarms on the six speech-only
+controls. Separation can introduce artifacts. Report this as a two-model
+experiment and inspect any new detections against the original tracks.
+
+### 2. Google Perch 2.0
+
+[Google’s multi-taxa classifier](https://research.google/pubs/perch-20-the-bittern-lesson-for-bioacoustics/)
+offers a direct test of BirdNET’s species misses. The
+[distributed label list](https://huggingface.co/tphakala/Perch-v2/blob/main/labels.txt)
+includes all four misses (crow, chickadee, bison and Uinta ground squirrel),
+12 *Crotalus* species, coyote and brown bear. Check the loaded labels
+before scoring. [BirdNET-Analyzer](https://github.com/birdnet-team/BirdNET-Analyzer#models)
+supports Perch with five-second windows.
+
+Compare the highest-scoring label on the same 16 supported wildlife clips
+against BirdNET’s 8/16. Score the grizzly separately. Check all three silent
+clips and six speech-only controls before interpreting detections.
+Use each model’s documented scoring convention. Their raw scores need
+not have the same meaning.
+
+### 3. Qwen3-Omni-30B-A3B-Thinking
+
+For a local assistant that can also explain what to do,
+[Qwen documents mixed speech and environmental sound analysis](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Thinking).
+[llama.cpp lists audio input](https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md)
+and the [Q4_K_M model and Q8 projector](https://huggingface.co/ggml-org/Qwen3-Omni-30B-A3B-Thinking-GGUF/tree/main)
+total about 19.9 GB on disk. This is a different checkpoint from hosted Qwen3.8 Omni Flash.
+
+Run the unchanged 25 core cases and 30 mixes. To improve on Fish, look
+for more than 6/24 animal identifications, including hits on misleading
+speech (Fish scored 0/8), without adding speech-only false alarms or
+losing core correctness (66.7%). Check the silence controls separately.
+
+All three experiments reuse just two animal recordings in the mixes.
+Confirm any apparent gain on fresh recordings before generalizing.
+
+---
+
+## September 2026 research archive
+
+The notes below describe the earlier seven-question suite, model versions
+and runtime availability at the time. The December shortlist supersedes
+the earlier run order and label coverage assumptions.
 
 The first three-model batch has now been evaluated; see [detailed results](RESULTS.md#september-6-audio-evaluation). A separate [NatureLM-audio run](RESULTS.md#september-15-naturelm-audio-evaluation) completed on September 15. The existing
 seven-question set covers rattlesnakes, canids, bird alarm calls, thunder, and an

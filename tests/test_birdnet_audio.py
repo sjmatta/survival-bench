@@ -51,3 +51,45 @@ def test_saved_birdnet_detections():
         assert len(subset) == 8
         assert sum(r["detected"] for r in subset) == 6
         assert sum(r["ranked_first"] for r in subset) == first
+
+
+def test_perch_shared_targets_and_bear():
+    import json
+
+    data = json.loads((bn.ROOT / "docs/perch-v2.json").read_text())
+    original = json.loads((bn.ROOT / "docs/birdnet-3.json").read_text())
+    assert data["model"] == "perch" and data["classes"] == 14795
+    baseline = {r["id"]: r for r in original["cases"]}
+    assert len(data["cases"]) == len(baseline) == 55
+    for row in data["cases"]:
+        old = baseline[row["id"]]
+        assert row["audio_sha256"] == old["audio_sha256"]
+        if row["id"] == "audio_v08_bear":
+            assert row["expected"] == bn.target(row, perch=True) == "Ursus arctos"
+            assert old["expected"] is None
+        else:
+            assert row["expected"] == old["expected"]
+        if row["expected"]:
+            assert row["ranked_first"] == bn.matches(row["top_label"], row["expected"])
+            assert row["detected"] == (row["target_score"] >= data["threshold"])
+
+
+def test_paired_speech_separation():
+    import json
+
+    base = json.loads((bn.ROOT / "docs/birdnet-3.json").read_text())
+    raw = {row["id"]: row for row in base["cases"] if row["id"].startswith("mix_")}
+    rows = json.loads((bn.ROOT / "docs/sam-birdnet.json").read_text())["cases"]
+    assert len(rows) == len(raw) == 30
+    assert {row["id"] for row in rows} == set(raw)
+    for row in rows:
+        original = raw[row["id"]]
+        assert row["expected"] == original["expected"]
+        assert row["source_sha256"] == original["audio_sha256"]
+        if row["expected"]:
+            assert row["detected"] == (row["target_score"] >= bn.THRESHOLD)
+            assert row["ranked_first"] == bn.matches(row["top_label"], row["expected"])
+        else:
+            assert not row["detections"]
+    assert sum(row.get("detected", False) for row in rows) == 5
+    assert sum(row.get("detected", False) or raw[row["id"]].get("detected", False) for row in rows) == 11
