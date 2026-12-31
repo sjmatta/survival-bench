@@ -202,6 +202,39 @@ separate PyTorch environment; this repository remains stdlib-only. The upstream
 model processes 10-second windows, so shorter benchmark clips are evaluated from
 their first 10 seconds.
 
+### Qwen3-Omni Thinking
+
+We used [llama.cpp at 4a14631](https://github.com/ggml-org/llama.cpp/tree/4a14631)
+with Metal on a 36 GB M4 Max. Download the two files below from
+[the pinned GGUF release](https://huggingface.co/ggml-org/Qwen3-Omni-30B-A3B-Thinking-GGUF/tree/6807f126832efa5bce2969fec85a80594e21df9d).
+Start the server from the directory containing both files.
+
+```bash
+llama-server --host 127.0.0.1 --port 18432 --no-webui \
+  --model Qwen3-Omni-30B-A3B-Thinking-Q4_K_M.gguf \
+  --mmproj mmproj-Qwen3-Omni-30B-A3B-Thinking-Q8_0.gguf \
+  --alias Qwen3-Omni-30B-A3B-Thinking-Q4_K_M --ctx-size 24576 --parallel 3 \
+  --flash-attn on --reasoning-format deepseek --reasoning-budget 2048 --jinja \
+  --seed 42 --top-p 0.95 --top-k 20 --repeat-penalty 1 --no-warmup
+```
+
+After resolving the audio and building the mixes, run both suites from
+the repository root. Keep their reports separate. The original run set
+the sampling parameters on each request. Here the server supplies those
+defaults. Check that every answer has final text and ended with `stop`
+before grading.
+
+```bash
+for suite in core mix; do
+  bank=audio_questions.json
+  if [ "$suite" = mix ]; then bank=audio_clips/mixes/questions.json; fi
+  python3 bench.py --base http://127.0.0.1:18432/v1 generate \
+    --models Qwen3-Omni-30B-A3B-Thinking-Q4_K_M --questions "$bank" \
+    --audio-first --temperature 0.6 --max-tokens 4096 --concurrency 3 \
+    --out-dir "results-qwen3omni-$suite"
+done
+```
+
 ### BirdNET 3.0 listening test
 
 Resolve the core clips and build the speech mixes first. Use a separate
@@ -220,6 +253,37 @@ uses Analyzer's version-specific in-memory result interface. It retains
 the highest score even when no class reaches the 0.25 cutoff. Only the
 `detections` field lists classes meeting the cutoff. A missing target
 means the clip is a control or outside the wildlife scoring set.
+
+For [Perch 2.0](RESULTS.md#perch-20-listening-test), install TensorFlow
+in the same environment and use the Perch switch. Its first run downloads
+a separate model.
+
+```bash
+.venv/bin/python -m pip install tensorflow==2.22.1
+.venv/bin/python scripts/run_birdnet_audio.py --perch results-birdnet/perch.json
+```
+
+### Speech separation
+
+Use the [MLX port of SAM Audio Small](https://huggingface.co/mlx-community/sam-audio-small-fp16)
+on Apple silicon with FFmpeg installed. Use the BirdNET environment
+above for scoring and a separate MLX environment for separation.
+The first run also needs the T5 base tokenizer and encoder.
+
+```bash
+python3.12 -m venv results-birdnet/mlx
+results-birdnet/mlx/bin/python -m pip install mlx-audio==0.6.13 mlx==0.33.0 scipy==1.18.1
+results-birdnet/mlx/bin/hf download mlx-community/sam-audio-small-fp16 \
+  --revision 64f1eb58120088c46f0f2ea78b13d5efd0778a88 --local-dir results-birdnet/sam
+results-birdnet/mlx/bin/python scripts/separate_speech.py results-birdnet/sam results-birdnet/residuals
+.venv/bin/python scripts/run_birdnet_audio.py --residuals results-birdnet/residuals results-birdnet/sam.json
+```
+
+Each clip is decoded to mono 48 kHz and padded to a full codec frame.
+The separator uses the prompt “speech” and seed 42 for every clip.
+We trim the residual to the input duration and write a float WAV without
+normalizing it. The scoring step verifies original and residual hashes
+against the manifest. Compare with [the paired results](RESULTS.md#sam-audio-small-with-birdnet-30).
 
 ### Jev-Tiny listening test
 

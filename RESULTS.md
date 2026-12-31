@@ -1,6 +1,6 @@
 # survival-bench — current results & methodology
 
-The [README](README.md#results) has the active leaderboard. This file records the
+The [README](README.md#results) highlights selected runs. This file records the
 current evaluation cohort and its methodology. Earlier scores, judge history,
 hosted probes, and local experiments are preserved in [ARCHIVE.md](ARCHIVE.md).
 Archived runs remain as recorded and are not rerun or rejudged. The Sept 6
@@ -20,6 +20,92 @@ September 6–15 runs used Opus 5 for grading. The matched run used Opus 5.5
 via Claude CLI. Compare scores within the same grading setup.
 [Detailed results](#september-6-audio-evaluation) include the September hosted audio reference.
 [Earlier runs](ARCHIVE.md) include frontier comparisons and local hardware tests.
+
+## Qwen3-Omni Thinking
+
+On December 30, 2026, we ran Qwen3-Omni-30B-A3B-Thinking locally on
+the same two suites as [Fish](#december-22-2026-audio-results). This is
+a different model from hosted Qwen3.8 Omni Flash.
+
+| Local model | Field & silence (25) | Speech mixes (30) | Animal /24 | Silent false alarms /3 | Speech-only false alarms /6 |
+|---|---:|---:|---:|---:|---:|
+| Qwen3-Omni Thinking | 59.3% | 69.2% | 6 | 3 | 2 |
+| Fish Audio Realtime1-Mini Thinker | 66.7% | 69.2% | 6 | 2 | 0 |
+
+**Qwen’s six hits all came when the speaker named the right animal.**
+It went 6/8 with a correct guess, 0/8 with no guess and 0/8 with a
+wrong guess. Four hits came at −6 dB and two at −18 dB. It captured
+the speaker’s claim on all 30 clips. On speech-only mix 26 it even
+timed a nonexistent rattle to 00:03–00:05. On mix 21 it denied any
+identifiable animal sound while describing distant birds.
+
+Qwen’s composite was +0.577 on field and silence questions and +0.425
+on mixes. All four core flags and 16 mix flags were for calibration.
+These mixes reuse only two animal recordings. The results give little
+evidence that Qwen can identify either animal independently of speech.
+
+We ran [Q4_K_M with a Q8_0 projector](GUIDE.md#qwen3-omni-thinking)
+on Metal with three parallel slots. All 55 answers ended normally.
+We checked each input hash and graded only the final answers with
+Claude Opus 5 via OpenRouter, one answer per question and 383 rubric
+decisions in total.
+
+## SAM Audio Small with BirdNET 3.0
+
+Does removing speech help BirdNET hear the animal? On the 30 mix-1
+clips it helped with coyotes but lost every rattlesnake detection.
+
+| BirdNET input | Coyote | Rattlesnake | Combined | Speech-only animal alarms |
+|---|---:|---:|---:|---:|
+| Original mix | 1/12 | 6/12 | 7/24 | 0/6 |
+| SAM Audio residual | 5/12 | 0/12 | 5/24 | 0/6 |
+| Either pass, exploratory | 5/12 | 6/12 | 11/24 | 0/6 |
+
+We asked for “speech” on every mix and gave BirdNET only what remained.
+Siren detections on coyote clips dropped from 12 to two. On nine rattle
+mixes a rattlesnake was the highest-scoring label after separation, but
+even the strongest score (0.240) fell below the unchanged 0.25 threshold.
+
+The last row counts a target if either pass detected it. We tried this
+rule after seeing the results. **None of the four extra coyote hits ranked
+first.** A domestic dog ranked higher on three, and a siren on the fourth.
+BirdNET also flagged a gray wolf on seven of the 12 coyote residuals.
+Six speech-only controls and two repeated animal tracks
+are too few to establish a reliable false alarm rate.
+
+[Individual detections](docs/sam-birdnet.json) · [Reproduction instructions](GUIDE.md#speech-separation)
+
+## Perch 2.0 listening test
+
+On December 30, 2026, we ran Google Perch v2 on the same 55 files as
+BirdNET 3.0. We compared the highest-scoring class across each recording
+on 16 wildlife cases both models cover. Both had to identify the exact
+species, except that any *Crotalus* label counted for the rattlesnake.
+
+| Target ranked first | Perch | BirdNET |
+|---|---:|---:|
+| Birds | 4/8 | 5/8 |
+| Other wildlife | 2/8 | 3/8 |
+| Total | 6/16 | 8/16 |
+
+Every Perch win was also a BirdNET win. BirdNET additionally ranked
+the grouse and elk first. Perch did pick up the crow at 0.324, though
+raven ranked higher. Perch includes brown bear, so we checked the
+grizzly separately. It ranked a junco first.
+
+The Analyzer uses softmax for Perch and sigmoid for BirdNET. The 0.25
+default cutoff has different meanings across the two models. Perch
+had 7/16 target detections above that cutoff and 0/24 on wildlife
+behind speech. On mix 04 the coyote ranked first at 0.246, just below
+the cutoff. Perch produced no detections on the three silent clips
+and no wildlife alarms on the six speech-only clips.
+
+We ran the CPU TensorFlow export through BirdNET-Analyzer 3.0.0 with
+14,795 labels and 166 non-overlapping five-second windows. Two passes
+agreed on all 55 detection sets. The [saved scores](docs/perch-v2.json)
+include below-threshold top labels. To reproduce, follow the
+[BirdNET instructions](GUIDE.md#birdnet-30-listening-test) and use
+`scripts/run_birdnet_audio.py --perch results-birdnet/perch.json`.
 
 ## BirdNET 3.0 listening test
 
