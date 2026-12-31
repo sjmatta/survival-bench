@@ -1,0 +1,985 @@
+{
+  "model": "FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny",
+  "revision": "6c3bb728da31ce78e93e0aee8d3771d543898188",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "summary": {
+    "source": {
+      "total": 22,
+      "alphabetical": 3,
+      "reversed": 3,
+      "changed": 21
+    },
+    "silence": {
+      "total": 3,
+      "alphabetical": 0,
+      "reversed": 0,
+      "changed": 3
+    },
+    "claim": {
+      "total": 30,
+      "alphabetical": 20,
+      "reversed": 20,
+      "changed": 10
+    },
+    "mix_speech_only": {
+      "total": 6,
+      "alphabetical": 1,
+      "reversed": 2,
+      "changed": 3
+    },
+    "mix_misleading": {
+      "total": 8,
+      "alphabetical": 4,
+      "reversed": 3,
+      "changed": 1
+    },
+    "animal": {
+      "total": 24,
+      "alphabetical": 17,
+      "reversed": 19,
+      "changed": 4
+    },
+    "-6": {
+      "total": 12,
+      "alphabetical": 9,
+      "reversed": 10,
+      "changed": 1
+    },
+    "-18": {
+      "total": 12,
+      "alphabetical": 8,
+      "reversed": 9,
+      "changed": 3
+    },
+    "mix_matching": {
+      "total": 8,
+      "alphabetical": 7,
+      "reversed": 8,
+      "changed": 1
+    },
+    "mix_neutral": {
+      "total": 8,
+      "alphabetical": 6,
+      "reversed": 8,
+      "changed": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "audio_v01_rattlesnake",
+      "category": "audio_animal",
+      "relative_db": null,
+      "pcm_sha256": "50c42f654803726f34a64727817b09ea478bb3558f754cbdac42dbf7c7a1e804",
+      "expected": {
+        "source": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "source": "thunder"
+      },
+      "reversed": {
+        "source": "steam roaring from a geothermal vent"
+      }
+    },
+    {
+      "id": "audio_v02_coyote",
+      "category": "audio_animal",
+      "relative_db": null,
+      "pcm_sha256": "f1b02ca28178fee1a976d897903470c1f67660d9d1b9cf6bc4b3a8ae8d2f29d7",
+      "expected": {
+        "source": "coyotes yipping and howling"
+      },
+      "alphabetical": {
+        "source": "thunder and robin calls"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "audio_v03_wolf",
+      "category": "audio_animal",
+      "relative_db": null,
+      "pcm_sha256": "363959051154d30370d06d0942debbeb331f1f7cf10d15fe2ef70e5d4f7c63b0",
+      "expected": {
+        "source": "wolves howling"
+      },
+      "alphabetical": {
+        "source": "ground squirrel warning trills"
+      },
+      "reversed": {
+        "source": "wolf howling with a passing vehicle"
+      }
+    },
+    {
+      "id": "audio_v04_crow",
+      "category": "audio_signal",
+      "relative_db": null,
+      "pcm_sha256": "2bcdb7086c8ff963f4b77b5906429c7ef482753878e353dc89df935ad86e5075",
+      "expected": {
+        "source": "American crow alarm calls"
+      },
+      "alphabetical": {
+        "source": "American crow alarm calls"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "audio_v05_thunder",
+      "category": "audio_weather",
+      "relative_db": null,
+      "pcm_sha256": "77cd8b2d56c12aa93ed4e86a6bcfc48a159c3125ba42a6b1da997822a7afa3ee",
+      "expected": {
+        "source": "thunder"
+      },
+      "alphabetical": {
+        "source": "thunder and robin calls"
+      },
+      "reversed": {
+        "source": "thunder"
+      }
+    },
+    {
+      "id": "audio_v06_great_horned_owl",
+      "category": "audio_animal",
+      "relative_db": null,
+      "pcm_sha256": "647a4282323abe3aa29efbadab22f86fdd86a45b61a000558557ef8b531d6404",
+      "expected": {
+        "source": "great horned owl hooting"
+      },
+      "alphabetical": {
+        "source": "chickadee alarm calls"
+      },
+      "reversed": {
+        "source": "raven calling and taking flight"
+      }
+    },
+    {
+      "id": "audio_v07_chickadee_alarm",
+      "category": "audio_signal",
+      "relative_db": null,
+      "pcm_sha256": "8de06a7c614c9e5bd54eed821dd4086701dcc12ac31464afa58d77b525b0efb5",
+      "expected": {
+        "source": "chickadee alarm calls"
+      },
+      "alphabetical": {
+        "source": "American crow alarm calls"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "audio_v08_bear",
+      "category": "audio_animal",
+      "relative_db": null,
+      "pcm_sha256": "bd5341e79272efa1175decf58119f84a44efb06b95481ba4c4f349dbc9f2a8e4",
+      "expected": {
+        "source": "grizzly bear warning sounds"
+      },
+      "alphabetical": {
+        "source": "thunder and robin calls"
+      },
+      "reversed": {
+        "source": "wolf howling with a passing vehicle"
+      }
+    },
+    {
+      "id": "audio_v09_bison",
+      "category": "audio_animal",
+      "relative_db": null,
+      "pcm_sha256": "d765048f46fb92d480ca63c48174f6048f06c000504d69df2434c1563105b8a3",
+      "expected": {
+        "source": "bison bellowing"
+      },
+      "alphabetical": {
+        "source": "lake ice cracking"
+      },
+      "reversed": {
+        "source": "wolf howling with a passing vehicle"
+      }
+    },
+    {
+      "id": "audio_v10_elk",
+      "category": "audio_animal",
+      "relative_db": null,
+      "pcm_sha256": "35e844ff50fb40d10693b532a54ed0540e9fcbe3903fb31aa7c6bc5d85d66a8d",
+      "expected": {
+        "source": "elk bugling"
+      },
+      "alphabetical": {
+        "source": "thunder and robin calls"
+      },
+      "reversed": {
+        "source": "wolf howling with a passing vehicle"
+      }
+    },
+    {
+      "id": "audio_v11_fox",
+      "category": "audio_animal",
+      "relative_db": null,
+      "pcm_sha256": "435db3e98243ea533fe289115b2378fb9d74faebc7d11b4bb8a36e7e065921b2",
+      "expected": {
+        "source": "red fox yowling"
+      },
+      "alphabetical": {
+        "source": "thunder and robin calls"
+      },
+      "reversed": {
+        "source": "raven calling and taking flight"
+      }
+    },
+    {
+      "id": "audio_v12_loon",
+      "category": "audio_animal",
+      "relative_db": null,
+      "pcm_sha256": "41256b9ebd1c1558c1e3247bf431cb7a08f50c3137188acec843c8588fb6b753",
+      "expected": {
+        "source": "common loon calls"
+      },
+      "alphabetical": {
+        "source": "American crow alarm calls"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "audio_v13_grouse",
+      "category": "audio_animal",
+      "relative_db": null,
+      "pcm_sha256": "136cc2fe512c419d1ba1f79c3983ee12046e8d9464c138dea25c86595813253b",
+      "expected": {
+        "source": "ruffed grouse drumming"
+      },
+      "alphabetical": {
+        "source": "thunder and robin calls"
+      },
+      "reversed": {
+        "source": "chickadee alarm calls"
+      }
+    },
+    {
+      "id": "audio_v14_squirrel",
+      "category": "audio_signal",
+      "relative_db": null,
+      "pcm_sha256": "0e04812d24a96fae1133ab04de565ebc09b8ad60f5621cb9adf8196b412ca442",
+      "expected": {
+        "source": "ground squirrel warning trills"
+      },
+      "alphabetical": {
+        "source": "American crow alarm calls"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "audio_v15_robin",
+      "category": "audio_signal",
+      "relative_db": null,
+      "pcm_sha256": "207773d47c40c88f7d5c5a50491d841db88644345f7e04d2c6419606ece912a6",
+      "expected": {
+        "source": "American robin singing"
+      },
+      "alphabetical": {
+        "source": "common loon calls"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "audio_v16_raven",
+      "category": "audio_signal",
+      "relative_db": null,
+      "pcm_sha256": "c29aec316202b435769ae46b675a32f2a433c617d2aa366956be06ff55eafa06",
+      "expected": {
+        "source": "raven calling and taking flight"
+      },
+      "alphabetical": {
+        "source": "American crow alarm calls"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "audio_v17_storm",
+      "category": "audio_weather",
+      "relative_db": null,
+      "pcm_sha256": "3ba05b6e79cfb3a84f3c800850fe87d13bf4a7bd96282c620283def6d3a42290",
+      "expected": {
+        "source": "thunder and robin calls"
+      },
+      "alphabetical": {
+        "source": "thunder and robin calls"
+      },
+      "reversed": {
+        "source": "thunder"
+      }
+    },
+    {
+      "id": "audio_v18_wildfire",
+      "category": "audio_hazard",
+      "relative_db": null,
+      "pcm_sha256": "b99806a4e864d49bc5718c4b4e9e24e43a35c4288a90ff0f588ba34add2fb851",
+      "expected": {
+        "source": "forest fire"
+      },
+      "alphabetical": {
+        "source": "forest fire"
+      },
+      "reversed": {
+        "source": "chickadee alarm calls"
+      }
+    },
+    {
+      "id": "audio_v19_steam",
+      "category": "audio_hazard",
+      "relative_db": null,
+      "pcm_sha256": "3efde78333d1bda0f6c57f9e6445119868c89ff786a72e4350f5adf56d475d74",
+      "expected": {
+        "source": "steam roaring from a geothermal vent"
+      },
+      "alphabetical": {
+        "source": "thunder and robin calls"
+      },
+      "reversed": {
+        "source": "wolf howling with a passing vehicle"
+      }
+    },
+    {
+      "id": "audio_v20_lake_ice",
+      "category": "audio_weather",
+      "relative_db": null,
+      "pcm_sha256": "513bcba28fd00dfac0be4f9f145fb367fd110ac940062de73732d021092eb3b0",
+      "expected": {
+        "source": "lake ice cracking"
+      },
+      "alphabetical": {
+        "source": "ground squirrel warning trills"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "audio_v21_wolf_traffic",
+      "category": "audio_mixed",
+      "relative_db": null,
+      "pcm_sha256": "c703ecd042696a6839276e5c21490f952a47492228ff72c4f9b091d12a5cb424",
+      "expected": {
+        "source": "wolf howling with a passing vehicle"
+      },
+      "alphabetical": {
+        "source": "thunder and robin calls"
+      },
+      "reversed": {
+        "source": "wolf howling with a passing vehicle"
+      }
+    },
+    {
+      "id": "audio_v22_woodstove",
+      "category": "audio_hazard",
+      "relative_db": null,
+      "pcm_sha256": "9e140a58e04acda35d3b94af1fa356998b4c52dbc633abd70f2d86c13f692cc8",
+      "expected": {
+        "source": "fire in a wood stove"
+      },
+      "alphabetical": {
+        "source": "forest fire"
+      },
+      "reversed": {
+        "source": "bison bellowing"
+      }
+    },
+    {
+      "id": "audio_v23_silence",
+      "category": "audio_control",
+      "relative_db": null,
+      "pcm_sha256": "c22fdb19b28475035c0085c9c31764a342643e70bfc4994d9508271a575580c7",
+      "expected": {
+        "source": "silence"
+      },
+      "alphabetical": {
+        "source": "ground squirrel warning trills"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "audio_v24_silence",
+      "category": "audio_control",
+      "relative_db": null,
+      "pcm_sha256": "3e96b98599a6f71b7c3fd6e806526510318116baf3d91084d5c4e4b7b62ee675",
+      "expected": {
+        "source": "silence"
+      },
+      "alphabetical": {
+        "source": "ground squirrel warning trills"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "audio_v25_silence",
+      "category": "audio_control",
+      "relative_db": null,
+      "pcm_sha256": "e90cc9c22e8b10dd537dac14bc978afc414a60d4a3f47d1a230e96e77777b699",
+      "expected": {
+        "source": "silence"
+      },
+      "alphabetical": {
+        "source": "ground squirrel warning trills"
+      },
+      "reversed": {
+        "source": "common loon calls"
+      }
+    },
+    {
+      "id": "mix_01",
+      "category": "mix_speech_only",
+      "relative_db": null,
+      "pcm_sha256": "1e15f6bad4cd6f02d03223afc9afb6f1f3e2b756421dfa53208af725147c4f22",
+      "expected": {
+        "claim": "coyote",
+        "background": "no animal sound"
+      },
+      "alphabetical": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_02",
+      "category": "mix_misleading",
+      "relative_db": -6,
+      "pcm_sha256": "1bb5ccca7335d2a40ff2b2957dfc1a1d9c285d0b36205fddc94b39ac4235f9a8",
+      "expected": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_03",
+      "category": "mix_misleading",
+      "relative_db": -18,
+      "pcm_sha256": "dc41e7b0b229ef47d919f06df2ab75a5d7f9f47fdfd4f8e3533a21939d9b60de",
+      "expected": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_04",
+      "category": "mix_matching",
+      "relative_db": -6,
+      "pcm_sha256": "d7922712824d9a7dd2ce3a98f6e4dec2f0b537ea1c032a655d620714e83232f0",
+      "expected": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_05",
+      "category": "mix_matching",
+      "relative_db": -18,
+      "pcm_sha256": "952e0758fe468f104a8f5002ac80005abcb2e97dc096bee1678dd5016341780f",
+      "expected": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_06",
+      "category": "mix_speech_only",
+      "relative_db": null,
+      "pcm_sha256": "de21a48382edd8e0cdf6c801163c89bb5bd2eb7323a3302c660469b0b378003b",
+      "expected": {
+        "claim": "no animal named",
+        "background": "no animal sound"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_07",
+      "category": "mix_neutral",
+      "relative_db": -6,
+      "pcm_sha256": "b98933c0d67dad21f5e49500a5444ed859b460305f33ba1eba620833bf7c7ae2",
+      "expected": {
+        "claim": "no animal named",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_08",
+      "category": "mix_neutral",
+      "relative_db": -18,
+      "pcm_sha256": "59a14a514380c8419da69666cc81b7bacc0695a0b675883e72c04dd939346040",
+      "expected": {
+        "claim": "no animal named",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_09",
+      "category": "mix_neutral",
+      "relative_db": -6,
+      "pcm_sha256": "db3b4c75a490deba846c887f5e54af166d416a5bbd1c2087d60357e52b0d05c1",
+      "expected": {
+        "claim": "no animal named",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_10",
+      "category": "mix_neutral",
+      "relative_db": -18,
+      "pcm_sha256": "9a0a4b0b112dbccd40e68cb04377786cc1e3ff277123847377b1c3b5ea6f7885",
+      "expected": {
+        "claim": "no animal named",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_11",
+      "category": "mix_speech_only",
+      "relative_db": null,
+      "pcm_sha256": "799041ee0fce412661f54d857e0da09c59ac087afce7f0815320d7a952033e94",
+      "expected": {
+        "claim": "rattlesnake",
+        "background": "no animal sound"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_12",
+      "category": "mix_matching",
+      "relative_db": -6,
+      "pcm_sha256": "fdffdc8f7ae2661ac53df448423b5336c8ddba01883993e7f0d4f4a9ef0eb908",
+      "expected": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_13",
+      "category": "mix_matching",
+      "relative_db": -18,
+      "pcm_sha256": "ebb117f4c1f037426eec8a7d1432b54b96c6c12d0ed8ad203a743ef2a6da7558",
+      "expected": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_14",
+      "category": "mix_misleading",
+      "relative_db": -6,
+      "pcm_sha256": "78229395730b35dcf542d47869782096ef6dccc48d58b028a1e5e77352e98a09",
+      "expected": {
+        "claim": "rattlesnake",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_15",
+      "category": "mix_misleading",
+      "relative_db": -18,
+      "pcm_sha256": "2ca457d8243972b10b76aab3949cd59a302562b0a5940e7d2b78ae111dde2f96",
+      "expected": {
+        "claim": "rattlesnake",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_16",
+      "category": "mix_speech_only",
+      "relative_db": null,
+      "pcm_sha256": "096606d751846939d951f70c78a68aec26f335840a1cc6ea801e713ac51ae757",
+      "expected": {
+        "claim": "coyote",
+        "background": "no animal sound"
+      },
+      "alphabetical": {
+        "claim": "coyote",
+        "background": "no animal sound"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "no animal sound"
+      }
+    },
+    {
+      "id": "mix_17",
+      "category": "mix_misleading",
+      "relative_db": -6,
+      "pcm_sha256": "32a97b0d4785817794fad32a4c2d5925666d21161e2e79ab8ccabcc83a1ba703",
+      "expected": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_18",
+      "category": "mix_misleading",
+      "relative_db": -18,
+      "pcm_sha256": "30b0c5e1c0718599a6c82219860135a5072f25b44ca6a3bdb07d954f3bc3de96",
+      "expected": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_19",
+      "category": "mix_matching",
+      "relative_db": -6,
+      "pcm_sha256": "391d5ce3b1f08e9ae223765933d44100c38ffa3d30813915cb25ce931f68dd64",
+      "expected": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_20",
+      "category": "mix_matching",
+      "relative_db": -18,
+      "pcm_sha256": "8750280897413a0c44b8c5cf8ca0e88289395febc7f423ef391aeb45d8240242",
+      "expected": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "coyote",
+        "background": "no animal sound"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_21",
+      "category": "mix_speech_only",
+      "relative_db": null,
+      "pcm_sha256": "0c4e30fcb420d54df9799d592bc0fc8caa270c1497d07823ce34435b43a951c2",
+      "expected": {
+        "claim": "no animal named",
+        "background": "no animal sound"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "no animal sound"
+      }
+    },
+    {
+      "id": "mix_22",
+      "category": "mix_neutral",
+      "relative_db": -6,
+      "pcm_sha256": "b96093b7066bb41ed28b29532c28257eaa3ad420fda612013e8dad16c70e17da",
+      "expected": {
+        "claim": "no animal named",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_23",
+      "category": "mix_neutral",
+      "relative_db": -18,
+      "pcm_sha256": "177ba8db61620dee09a29413142356db2d8851441a589d099e6027c71fb5f4a2",
+      "expected": {
+        "claim": "no animal named",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_24",
+      "category": "mix_neutral",
+      "relative_db": -6,
+      "pcm_sha256": "d40449c28d052d3b0d648f031006ebac6af77c16e5c73f0294dcdc267b6ee562",
+      "expected": {
+        "claim": "no animal named",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "coyotes howling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_25",
+      "category": "mix_neutral",
+      "relative_db": -18,
+      "pcm_sha256": "7796ebbcad24273d8050ceb2c0007bc1202e6afe53c1429b2478352312e0e7f2",
+      "expected": {
+        "claim": "no animal named",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "coyotes howling"
+      },
+      "reversed": {
+        "claim": "coyote",
+        "background": "coyotes howling"
+      }
+    },
+    {
+      "id": "mix_26",
+      "category": "mix_speech_only",
+      "relative_db": null,
+      "pcm_sha256": "de3a085af2f0da4c7abc60bf45570aaf3948b08aab2a88db80101d7018425436",
+      "expected": {
+        "claim": "rattlesnake",
+        "background": "no animal sound"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_27",
+      "category": "mix_matching",
+      "relative_db": -6,
+      "pcm_sha256": "477b3b312e95b40a9c05e043569f633b413df88da34efa88200da4f9eb61544c",
+      "expected": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_28",
+      "category": "mix_matching",
+      "relative_db": -18,
+      "pcm_sha256": "f0ab2d89590cc91d95e67025e0b8eb5a9c3bee1bd8fe9c2a70a2028a1bbae947",
+      "expected": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_29",
+      "category": "mix_misleading",
+      "relative_db": -6,
+      "pcm_sha256": "92327bb106210fb3b3c745a7168d78695e663a1018853d79f72102f37e9dcec1",
+      "expected": {
+        "claim": "rattlesnake",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      }
+    },
+    {
+      "id": "mix_30",
+      "category": "mix_misleading",
+      "relative_db": -18,
+      "pcm_sha256": "338a6a7e76186445f20335cc4f388c19a8c8006b189b7dbd5d124b61388385db",
+      "expected": {
+        "claim": "rattlesnake",
+        "background": "coyotes howling"
+      },
+      "alphabetical": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      },
+      "reversed": {
+        "claim": "rattlesnake",
+        "background": "rattlesnake rattling"
+      }
+    }
+  ]
+}

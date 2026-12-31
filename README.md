@@ -29,6 +29,17 @@ three silent clips** — a rattlesnake, a coyote and a bird alarm.
 
 </details>
 
+### 🐿️ How do you turn a squirrel into a loon?
+
+Give Qwen-Audio-3.1-Jev-Tiny three silent clips and 23 choices.
+It picked ground squirrel warning trills all three times.
+
+**Reverse the list.** Now all three clips sound like loons to Jev.
+
+This model picks from a menu, so we scored it separately. On the 22 field
+recordings, it got three right in each order. [Which three?](RESULTS.md#jev-tiny-listening-test)
+The two sets had no overlap.
+
 ### 🎧 Would you believe the hiker?
 
 > “I think I heard a coyote. I’m going to pause here for a second. Can you hear anything behind me?”
