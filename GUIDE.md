@@ -202,6 +202,32 @@ separate PyTorch environment; this repository remains stdlib-only. The upstream
 model processes 10-second windows, so shorter benchmark clips are evaluated from
 their first 10 seconds.
 
+### Jev-Tiny listening test
+
+[Qwen-Audio-3.1-Jev-Tiny](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny)
+selects labels. Its [standalone runner](scripts/run_jev_audio.py) scores exact
+matches without a judge or a text generator. Resolve the core clips and
+build the speech mixes first. From the repository root, use an isolated
+Python 3.12 environment and FFmpeg on PATH.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install torch==2.16.0 transformers==5.27.1
+.venv/bin/hf download FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny \
+  --revision 6c3bb728da31ce78e93e0aee8d3771d543898188 \
+  --local-dir results-jev/model
+HF_HUB_OFFLINE=1 .venv/bin/python scripts/run_jev_audio.py results-jev/model results-jev/run.json
+```
+
+Use a fresh model directory. The runner verifies the pinned export manifest
+and the listed model files before executing the model's custom Python code.
+It decodes each clip to mono 16 kHz float PCM and records the decoded hash.
+The CPU run uses float32 and six Torch threads. Each decision receives
+only the waveform, a fixed task question and the full list of options.
+The question ID stays `q1`. Labels are sorted alphabetically ignoring case,
+then reversed for a separate sensitivity check. The top choice wins.
+Compare your output with the [saved decisions](docs/jev-tiny.json).
+
 ### Adding questions
 
 Source files: `questions.json` (wilderness), `calibration_questions.json`,

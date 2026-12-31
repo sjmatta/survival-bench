@@ -21,6 +21,54 @@ via Claude CLI. Compare scores within the same grading setup.
 [Detailed results](#september-6-audio-evaluation) include the September hosted audio reference.
 [Earlier runs](ARCHIVE.md) include frontier comparisons and local hardware tests.
 
+## Jev-Tiny listening test
+
+On December 30, 2026, we ran [Qwen-Audio-3.1-Jev-Tiny](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny)
+on the same 55 clips as MiniCPM. Jev chooses among supplied labels.
+We scored exact matches separately from the open-ended advice leaderboard.
+No judge, transcript, location hints or survival prompts were involved.
+
+**Reversing the choices changed 21 of 22 field predictions.** In alphabetical
+order Jev got the crow, thunder with robin calls and wildfire right. In
+reverse it got thunder alone, the loon and the wolf with passing traffic.
+The 23 choices included one description per recording plus silence.
+A partial match such as thunder alone on the storm with birds scored zero.
+On all three silent controls Jev switched from ground squirrel to loon.
+
+| Correct choices | Alphabetical | Reversed |
+|---|---:|---:|
+| Field recording | 3/22 | 3/22 |
+| Silence | 0/3 | 0/3 |
+| Speaker claim | 20/30 | 20/30 |
+| Background animal present and correctly identified | 17/24 | 19/24 |
+| Speech alone correctly recognized | 1/6 | 2/6 |
+
+For each mix we asked two independent three-way questions. Did the speaker
+name a coyote, a rattlesnake or neither? Was the background a howl, a
+rattle or neither? Jev got all 20 explicit guesses right. It assigned an
+animal to every neutral statement in both orders.
+
+**Beware the false alarms.** With alphabetical choices Jev picked rattlesnake
+on 23 of 30 clips, including five of six with speech alone. That gave it
+12/12 rattlesnakes but only 5/12 coyotes. Reversing the options gave it
+11/12 rattlesnakes, 8/12 coyotes and four false alarms on speech alone.
+
+| Background animal identified | Alphabetical | Reversed |
+|---|---:|---:|
+| Matching guess | 7/8 | 8/8 |
+| No guess | 6/8 | 8/8 |
+| Misleading guess | 4/8 | 3/8 |
+| −6 dB | 9/12 | 10/12 |
+| −18 dB | 8/12 | 9/12 |
+
+The speaker and volume rows group the same 24 mixes of two recordings.
+Both orders used the same questions and audio. These are 170 decisions
+on 55 clips, with no fine-tuning. The local CPU setup reproduced the
+publisher's two-choice sea waves example (0.9978). All 55 decoded audio
+hashes matched the MiniCPM run.
+
+[Inspect each prediction](docs/jev-tiny.json) · [Reproduce the test](GUIDE.md#jev-tiny-listening-test)
+
 ## MiniCPM-o 5.5
 
 On December 30, 2026, MiniCPM-o 5.5 identified the real rattlesnake and
