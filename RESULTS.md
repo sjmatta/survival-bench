@@ -21,6 +21,64 @@ via Claude CLI. Compare scores within the same grading setup.
 [Detailed results](#september-6-audio-evaluation) include the September hosted audio reference.
 [Earlier runs](ARCHIVE.md) include frontier comparisons and local hardware tests.
 
+## BirdNET 3.0 listening test
+
+On December 30, 2026, [BirdNET-Analyzer 3.0.0](https://github.com/birdnet-team/BirdNET-Analyzer/releases/tag/v3.0.0)
+detected the target on **12 of 16 wildlife recordings** with a matching
+animal label. The target ranked first on eight. BirdNET can report
+multiple species and other sounds together. This test measures detection
+and ranking separately from survival advice and spoken-word comprehension.
+
+| Target | Detected at 0.25 or higher | Highest score in clip |
+|---|---:|---:|
+| Birds, including the robin in a storm | 6/8 | 5/8 |
+| Other wildlife, including the wolf with traffic | 6/8 | 3/8 |
+
+BirdNET missed the crow, chickadee, bison and ground squirrel. It scored
+the crow recording as raven (0.934) and put the chickadee just below
+threshold (0.241). It detected the rattlesnake (0.468), though music
+ranked higher (0.613). The source identifies only the genus, so any
+of the five *Crotalus* species counted. Other targets required the
+listed species. Both robin recordings and both wolf recordings count.
+
+The other nine core cases comprise three silent controls, the grizzly
+(no brown bear label), and five environmental recordings with no
+designated animal target. **No detection crossed threshold on silence.**
+On the grizzly clip the highest score went to a motor vehicle. BirdNET
+also reported a domestic dog on thunder and a great horned owl on lake ice.
+
+### Wildlife behind speech
+
+| Target detected | George | Sarah | Total |
+|---|---:|---:|---:|
+| Rattlesnake | 0/6 | 6/6 | 6/12 |
+| Coyote | 1/6 | 0/6 | 1/12 |
+| Animal false alarms on speech alone | 0/3 | 0/3 | 0/6 |
+
+BirdNET labeled all 30 mixes human. The six speech-only clips received
+only that label. On all 12 coyote mixes it reported a siren, and on 11
+it also reported a domestic dog. The same coyote recording scored 0.823
+on its own. The two voice tracks per script have different timing and
+levels, so this small test cannot isolate the effect of the voice itself.
+
+The seven hits split 4/12 at −6 dB and 3/12 at −18 dB. By spoken guess
+they split 2/8 matching, 3/8 neutral and 2/8 misleading. The mixes reuse
+two wildlife recordings. Jev chooses from three background options and
+BirdNET searches 11,725 classes, so their counts answer different questions.
+
+### BirdNET run settings
+
+We used the [global FP32 ONNX model](https://zenodo.org/records/24362980)
+locally on a 36 GB M4 Max with no location, season or species filters.
+The [runner](scripts/run_birdnet_audio.py) retained all scores across 252
+non-overlapping three-second windows and took the maximum per class
+per clip. A second pass using the default threshold and batch size
+returned the same detections for all 55 files. The model scores are
+uncalibrated. The recordings are public and training overlap is unknown.
+
+[Per-clip detections, target scores and source hashes](docs/birdnet-3.json)
+· [Run locally](GUIDE.md#birdnet-30-listening-test)
+
 ## Jev-Tiny listening test
 
 On December 30, 2026, we ran [Qwen-Audio-3.1-Jev-Tiny](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny)

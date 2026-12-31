@@ -202,6 +202,25 @@ separate PyTorch environment; this repository remains stdlib-only. The upstream
 model processes 10-second windows, so shorter benchmark clips are evaluated from
 their first 10 seconds.
 
+### BirdNET 3.0 listening test
+
+Resolve the core clips and build the speech mixes first. Use a separate
+Python 3.12 environment. The first run downloads the global FP32 ONNX
+model and labels. The analyzer needs access to shared memory for workers.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install birdnet-analyzer==3.0.0 birdnet==1.8.0 onnxruntime==1.32.0
+mkdir -p results-birdnet
+.venv/bin/python scripts/run_birdnet_audio.py results-birdnet/detections.json
+```
+
+Compare with the [recorded detections](docs/birdnet-3.json). The runner
+uses Analyzer's version-specific in-memory result interface. It retains
+the highest score even when no class reaches the 0.25 cutoff. Only the
+`detections` field lists classes meeting the cutoff. A missing target
+means the clip is a control or outside the wildlife scoring set.
+
 ### Jev-Tiny listening test
 
 [Qwen-Audio-3.1-Jev-Tiny](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny)
